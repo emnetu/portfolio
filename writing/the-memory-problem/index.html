@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<title>Multi-Agent Systems &amp; Their Tendency to Develop Alzheimer's — Thomas Emnetu</title>
+<meta name="description" content="Everyone is excited about multi-agent swarms. Few are talking about the actual bottleneck: memory.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fcfcfa">
+<script>(function(){var mq=matchMedia('(max-width: 760px)'),named=null,re=new RegExp('/work/([^/]+)/$');function clean(u){return String(u||'').replace(/[?#].*$/,'').replace(/index\.html$/,'')}function caseOf(u){var m=clean(u).match(re);return m?m[1]:null}function pair(o){var a=document.querySelector('.hd-name');if(!o||!a||mq.matches)return null;var here=clean(location.href),home=clean(a.href),slug=caseOf(o);if(here===home&&slug){var ls=document.querySelectorAll('.tile-a');for(var i=0;i<ls.length;i++)if(caseOf(ls[i].href)===slug){var t=ls[i].closest('.tile');return t?t.querySelector('.tile-frame'):null}return null}if(caseOf(here)&&clean(o)===home)return document.getElementById('vt');return null}function name(el){if(named)named.style.viewTransitionName='';named=el;if(el)el.style.viewTransitionName='vt-shot'}addEventListener('pageswap',function(e){if(e.viewTransition)name(pair(e.activation&&e.activation.entry&&e.activation.entry.url))});addEventListener('pagereveal',function(e){if(!e.viewTransition)return name(null);var n=window.navigation,f=n&&n.activation&&n.activation.from;name(pair(f&&f.url));e.viewTransition.finished.then(function(){name(null)},function(){name(null)})})})()</script>
+  <script type="module" crossorigin src="../../assets/main-DGpockJF.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/main-bp3JKY-L.css">
+  <link rel="stylesheet" href="../../story.css">
+  <link rel="stylesheet" href="../../theme.css">
+  <script src="../../theme.js"></script>
+</head>
+<body id="top">
+<a class="az-skip" href="#content">Skip to content</a><header class="hd"><a class="hd-name" href="../../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#254be5" d="M0 6 13 0l13 6v14l-13 6L0 20z"/><path d="m4 9 5 3v3l-5 1m8 4 10-5" stroke="white" stroke-width="2.3" fill="none"/></svg>Thomas Emnetu</a><nav class="hd-nav" aria-label="Site"><a href="../../">Work</a><a href="../../about/">About</a><a href="../../writing/" aria-current="page">Writing</a><button type="button" class="theme-toggle" aria-label="Dark mode" hidden></button></nav></header><span id="content" tabindex="-1"></span>
+<main class="essay">
+  <article>
+    <header>
+      <h1>Multi-Agent Systems &amp; Their Tendency to Develop Alzheimer's</h1>
+      <p><time datetime="2026-02-18">February 18, 2026</time> on <a href="https://thegradient.ink/posts/the-memory-problem/" rel="noopener">Gradient.</a></p>
+    </header>
+    <details><summary>On this page</summary><nav aria-label="On this page"><a href="#why-were-suddenly-seeing-multi-agent-systems-everywhere">Why we&#39;re suddenly seeing multi-agent systems everywhere</a><a href="#the-hidden-cost-of-context-windows">The hidden cost of context windows</a><a href="#how-multi-agent-systems-actually-work">How multi-agent systems actually work</a><a href="#the-memory-architecture-problem">The memory architecture problem</a><a href="#where-it-breaks">Where it breaks</a><a href="#what-some-are-trying">What some are trying</a><a href="#the-token-economics-of-memory">The token economics of memory</a><a href="#what-needs-to-be-solved">What needs to be solved</a><a href="#my-perspective-on-this">My perspective on this</a><a href="#acknowledgements">Acknowledgements</a></nav></details>
+    <div class="prose"><p>TLDR:</p>
+<p><em>Everyone is excited about multi-agent swarms. Few are talking about the actual bottleneck. This post is about that bottleneck: memory.</em></p>
+<p><em>We now have cheap inference, capable models, and production-ready orchestration frameworks. But when you scale to 10+ agents working in parallel across days of iteration, the coordination breaks down, not because the models are dumb, but because nobody has solved how agents store, share, and retrieve context at scale.</em></p>
+<h2 id="why-were-suddenly-seeing-multi-agent-systems-everywhere">Why we&#39;re suddenly seeing multi-agent systems everywhere</h2><p>Before we get into the problem, we need to understand why this is even possible now. Long story short; inference got cheap. Like insanely cheap.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="why-were-suddenly-seeing-multi-agent-systems-everywhere"><table>
+<thead>
+<tr>
+<th>May 2024</th>
+<th>Input 1M</th>
+<th>Output 1M</th>
+<th>Feb 2026</th>
+<th>Input 1M</th>
+<th>Output 1M</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-4</td>
+<td>$30</td>
+<td>$60</td>
+<td>GPT-5.2</td>
+<td>$1.75</td>
+<td>$14</td>
+</tr>
+<tr>
+<td>GPT-3.5-turbo</td>
+<td>$0.50</td>
+<td>$1.50</td>
+<td>GPT-5-mini</td>
+<td>$0.25</td>
+<td>$2</td>
+</tr>
+</tbody></table>
+</div><p>The above table showcases an <strong>80%+ drop in cost</strong> for frontier intelligence in &lt; 2 years.</p>
+<p>This is why multi-agent systems went from research concept to production reality. When reasoning is this cheap, you can afford to run multiple agents in parallel without burning through budgets.</p>
+<p>But cheap tokens created a new problem.</p>
+<h2 id="the-hidden-cost-of-context-windows">The hidden cost of context windows</h2><p>Multi-agent systems blow through context windows fast.</p>
+<p>Even with just 5 agents working in parallel, each maintaining their own plan files, logs, and understanding of the codebase, the token count explodes. Now imagine 15.</p>
+<p><a href="https://www.anthropic.com/engineering/building-c-compiler" target="_blank" rel="noopener noreferrer">Anthropic&#39;s research on their C compiler project</a> makes this evident: <strong>16 parallel agents consumed 2 billion input tokens</strong> across 2,000 Claude Code sessions (~2 weeks straight). That&#39;s $20,000 in API costs for a single project.</p>
+<p>And this wasn&#39;t some grandiose enterprise system. It was one compiler.</p>
+<p>Most modern LLMs have a ~200k token context window limit before performance degrades significantly. Some have 1M context window, which sounds like a lot, but larger context windows don&#39;t solve the problem. </p>
+<figure>
+  <button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Claude models long-context retrieval benchmark" data-board="Claude models long-context retrieval benchmark">
+    <picture><source type="image/avif" srcset="../../assets/w-long-context-2560-YslKipLQ.avif">
+      <img class="" src="../../assets/w-long-context-2560-tfUWo-X_.webp" width="2560" height="1440" style="max-width:1280px" alt="Claude models long-context retrieval benchmark" loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  <figcaption><a href="https://www.anthropic.com/news/claude-opus-4-6" target="_blank" rel="noopener noreferrer">Claude Opus 4.6 256k is better at long-context retrieval than 4.6 with 1M context window</a></figcaption>
+</figure><p>Models with tighter windows are more accurate and effective at complex agentic tasks precisely because context rot is real. When agents have to sift through hundreds of thousands of tokens before each action, they get lazy. Just like any human would.</p>
+<p>For production systems, the economics compound fast. A company running 20+ agents across different workflows could easily be looking at $100k+ in monthly token costs if memory isn&#39;t optimized.</p>
+<p>Cheap inference made multi-agent systems possible. Bloated context is quietly making them expensive again.</p>
+<h2 id="how-multi-agent-systems-actually-work">How multi-agent systems actually work</h2><p>Let me show you the simple version first.</p>
+<pre tabindex="0" aria-labelledby="how-multi-agent-systems-actually-work"><code>┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│  Agent 1    │ →  │  Agent 2    │ →  │  Agent 3    │
+│    (PM)     │    │  (Backend)  │    │ (Frontend)  │
+└─────────────┘    └─────────────┘    └─────────────┘
+       ↓                  ↓                  ↓
+    plan/*.md         server/src/        client/src/
+</code></pre>
+<p>Three agents. Linear workflow. Each one writes plan files and artifacts that the following agents can consume in tandem.</p>
+<p>Now here&#39;s what happens when you scale this to a relatively modest production:</p>
+<pre tabindex="0" aria-labelledby="how-multi-agent-systems-actually-work"><code>                    ┌──────────────────┐
+                    │    PM Agent      │
+                    │ Writes all specs │
+                    └────────┬─────────┘
+                             │
+        ┌────────────────────┼────────────────────┐
+        │                    │                    │
+        ▼                    ▼                    ▼
+┌───────────────┐   ┌───────────────┐   ┌───────────────┐
+│  Phase 4A     │   │  Phase 4B     │   │  Phase 4C     │
+│  Database     │   │  AI/LLM       │   │  DevOps       │
+└───────┬───────┘   └───────┬───────┘   └───────┬───────┘
+        │                   │                   │
+        │         ┌─────────┘                   │
+        ▼         ▼                             │
+┌─────────────────────────┐                     │
+│      Phase 5A           │                     │
+│      API Agent          │                     │
+│  (Prisma + LLM logic)   │                     │
+└───────────┬─────────────┘                     │
+            │                                   │
+            │           ┌───────────────────────┘
+            ▼           ▼
+┌─────────────────────────┐
+│      Phase 5B           │
+│   Worker Agents         │
+└───────────┬─────────────┘
+            │
+            ├──────────────────────┐
+            ▼                      ▼
+┌───────────────────┐    ┌───────────────────┐
+│    Phase 6        │    │    Phase 7        │
+│   Frontend        │    │   Deploy          │
+└─────────┬─────────┘    └─────────┬─────────┘
+          │                        │
+          └────────────┬───────────┘
+                       ▼
+            ┌───────────────────┐
+            │    Phase 8        │
+            │    QA Agent       │
+            └─────────┬─────────┘
+                      │
+         ┌────────────┴────────────┐
+         │                         │
+    ✅ PASS                    ❌ FAIL
+         │                         │
+    PRODUCTION              Route to owner
+     COMPLETE               (loops back)
+</code></pre>
+<p>Suddenly you have 8+ phases, 15+ specialized agents, complex dependencies, merge conflicts, and poor code.</p>
+<p>So the billion dollar question is: <strong>how do you keep them all coordinated?</strong> Especially in large scale legacy codebases.</p>
+<h2 id="the-memory-architecture-problem">The memory architecture problem</h2><p>Each agent needs to know:</p>
+<ul>
+<li>What other agents have done</li>
+<li>What&#39;s currently in progress</li>
+<li>What to do at this moment and beyond</li>
+<li>What conflicts to be wary of</li>
+<li>What the current state of the codebase is</li>
+</ul>
+<p>The current common solution is markdown files.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="the-memory-architecture-problem"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>plan/phase-1.md</code></td>
+<td>PM agent&#39;s research and specs</td>
+</tr>
+<tr>
+<td><code>plan/phase-2.md</code></td>
+<td>Backend agent&#39;s implementation plan</td>
+</tr>
+<tr>
+<td><code>plan/phase-3.md</code></td>
+<td>Frontend agent&#39;s UI plan</td>
+</tr>
+<tr>
+<td><code>plan/agent-logs/</code></td>
+<td>Timestamped task completion records</td>
+</tr>
+<tr>
+<td><code>plan/overview-memory.md</code></td>
+<td>Central coordination document</td>
+</tr>
+</tbody></table>
+</div><p>Every agent reads the overview file. Updates it. Other agents see those updates.</p>
+<p>In theory, they stay synchronized. But in practice, this falls apart at scale.</p>
+<h2 id="where-it-breaks">Where it breaks</h2><p><a href="https://www.mongodb.com/company/blog/technical/why-multi-agent-systems-need-memory-engineering" target="_blank" rel="noopener noreferrer">MongoDB&#39;s research on multi-agent memory</a> found that <strong>LLM performance systematically degrades when context exceeds certain thresholds.</strong></p>
+<p>The models condense information. They optimize. But they don&#39;t know what&#39;s actually important to keep.</p>
+<p>Anthropic saw this firsthand. When building their multi-agent research system, early versions had agents <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">&quot;spawning 50 subagents for simple queries, scouring the web endlessly for nonexistent sources, and distracting each other with excessive updates.&quot;</a></p>
+<p>This wasn&#39;t a model problem. It was a memory architecture problem.</p>
+<p>When you&#39;re coordinating 15+ agents across different phases, each reading &amp; writing .md plan files, logs, and context, the degradation compounds exponentially. The models lose track. They repeat work. They conflict with each other.</p>
+<h2 id="what-some-are-trying">What some are trying</h2><p><a href="https://docs.openclaw.ai/concepts/memory" target="_blank" rel="noopener noreferrer">OpenClaw built something interesting: a markdown &quot;source of truth&quot;</a> system that attempts to mimic human cognitive recall.</p>
+<p>It works like this:</p>
+<ol>
+<li><strong>Daily logs</strong> - timestamped record of what happened</li>
+<li><strong>Entity indexes</strong> - key concepts, files, decisions</li>
+<li><strong>Reflection mechanisms</strong> - what worked, what didn&#39;t</li>
+<li><strong>Retrieval strategies</strong> - lexical (exact terms), temporal (time-based), entity (topic-based)</li>
+</ol>
+<p>It makes sense logically. As humans, we don&#39;t remember what we ate for dinner the other day, let alone every detail from a year ago. But you do remember the important entities. The patterns. The outcomes.</p>
+<p>But relying on purely markdown file system for memory seems juvenile for large codebases and tasks.</p>
+<p><a href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/" target="_blank" rel="noopener noreferrer">Github recently released their solution to this problem.</a> They developed a novel approach that stores memories with citations (i.e. references to specific code locations that support each fact) rather than a strictly plain text markdown system. </p>
+<figure>
+  <button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Github memory solution" data-board="Github memory solution">
+    <picture><source type="image/avif" srcset="../../assets/w-github-memory-2048-D1_AAn4J.avif">
+      <img class="" src="../../assets/w-github-memory-2048-DLW1YK0Y.webp" width="2048" height="1075" style="max-width:1024px" alt="Github memory solution" loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  <figcaption>How Github Copilot agents store learnings worth remembering as they carry out their tasks</figcaption>
+</figure><p>Others are experimenting with:</p>
+<ul>
+<li>SQL databases with indexed memory files</li>
+<li>Embedding-based retrieval (RAG for memory)</li>
+<li>Hybrid systems combining daily logs with entity graphs</li>
+</ul>
+<p>Everyone&#39;s trying something. But the enterprise-grade solution gap still exists.</p>
+<h2 id="the-token-economics-of-memory">The token economics of memory</h2><p>Here&#39;s the brutal reality: </p>
+<p>When Anthropic shipped their multi-agent research system, they found that <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">&quot;agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats.&quot;</a></p>
+<p>But they also reportedly discovered that when memory and coordination work together, multi-agent systems outperformed single-agent systems by 90%. And that was with Claude Opus 4...</p>
+<p>This truly signals a categorical shift in capability, and this trend is likely to continue due to scaling laws.</p>
+<p>The problem is no longer that multi-agent systems don&#39;t work effectively, but that we don&#39;t have the memory infrastructure to support them efficiently.</p>
+<h2 id="what-needs-to-be-solved">What needs to be solved</h2><p>The bottleneck changed from individual intelligence to coordination and resource allocation.</p>
+<p>The models are more than capable. Opus 4.5 and 4.6 can code extremely well, reason, and plan at high levels.</p>
+<p>The question is: how do we architect memory storage and recall that scales?</p>
+<p>Not for 1 session or 1 task, but across:</p>
+<ul>
+<li>Multiple agents working in parallel</li>
+<li>Different branches and contexts</li>
+<li>Days or weeks of iteration</li>
+<li>Thousands of file changes</li>
+<li>Millions of tokens of accumulated context</li>
+</ul>
+<p>How do you structure memory so agents can coordinate without degrading? How do you build retrieval systems that know what to keep and when to forget? How do you create indexes that survive 10,000+ token interactions?</p>
+<p>These are the questions that actually matter.</p>
+<h2 id="my-perspective-on-this">My perspective on this</h2><p>I&#39;m still optimistic about multi-agent systems.</p>
+<p>I&#39;ve seen what they can do when they work. The rapid deployments, autonomous bug fixes, ability to delegate entire workflows in a closed feedback loop.</p>
+<p>But I&#39;m frustrated by the gap between the hype and the reality.</p>
+<p>People are understandably excited about the progression of autonomous agents and Multi-Agent workflows. I am too. But it&#39;s important to not get caught up in the exuberance when the industry is still facing a significant blocker.</p>
+<p>Until the memory problem is cracked, we&#39;re simply scaling broken systems and burning tokens.</p>
+<p>The foundational models are really good. The bottleneck is how you architect an agentic system that&#39;s actually powerful.</p>
+<p>That&#39;s the work. Orchestration. Not waiting for better models. Not hyping up the next demo you see on twitter. But rather building a memory layer that makes coordination possible at scale.</p>
+<p>I personally believe the key lies in mimicking how humans encode, store, and retrieve information. </p>
+<p>To me this means leveraging a 2-tier architecture:</p>
+<p>Training a lightweight, specialized memory management model that handles the constant layer of:</p>
+<blockquote>
+<p>&quot;what&#39;s happening, what do I need to know&quot;</p>
+</blockquote>
+<p>This memory model could then communicate with other sub-agent memory models. It would feed clean, compressed context to the parent agent that can dedicate it&#39;s full context window to actual execution. Rather than agents spending 60-80% of their context just reorientating &quot;where are we, what&#39;s my role, what are the dependencies&quot; before they even start thinking about a task. Each agent would simply get it&#39;s own efficient memory model to handle this cognition.</p>
+<h3 id="acknowledgements">Acknowledgements</h3><p>Special thanks to Ahmed Ghaddah for sharing your insights which inspired this post.</p>
+</div>
+  </article>
+  <nav class="essay-end" aria-label="After the article">
+    <a href="../"><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M9.16 16.87a.5.5 0 1 0 .67-.74L3.67 10.5H17.5a.5.5 0 0 0 0-1H3.67l6.16-5.63a.5.5 0 0 0-.67-.74L2.24 9.44a.75.75 0 0 0 0 1.11z"/></svg> All writing</a>
+    <a href="#top">Back to top <svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 13.5a.5.5 0 0 0 1 0V3.8l3.63 4.03a.5.5 0 0 0 .74-.66l-4.5-5a.5.5 0 0 0-.74 0l-4.5 5a.5.5 0 0 0 .74.66L7.5 3.8z"/></svg></a>
+  </nav>
+  <dialog class="image-viewer" aria-labelledby="image-title">
+    <div class="viewer-bar"><strong id="image-title"></strong>
+      <button type="button" data-size>Actual size</button>
+      <form method="dialog"><button aria-label="Close image" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
+    </div>
+    <div class="viewer-art" role="region" aria-labelledby="image-title"></div>
+  </dialog>
+</main>
+<footer class="ft"><a href="mailto:thomasemnetu@icloud.com">Email</a>
+    <a href="https://www.linkedin.com/in/thomasemnetu" rel="noopener">LinkedIn</a>
+    
+    <a href="https://x.com/Thomasemn">Twitter</a></footer>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<title>Redwood guidelines — Thomas Emnetu</title>
+<meta name="description" content="When does a dropdown need search? Oracle designers had to read pages of guidance to decide. We put working examples on the page so they could feel the difference.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="expect" href="#vt" blocking="render">
+<script>(function(){var mq=matchMedia('(max-width: 760px)'),named=null,re=new RegExp('/work/([^/]+)/$');function clean(u){return String(u||'').replace(/[?#].*$/,'').replace(/index\.html$/,'')}function caseOf(u){var m=clean(u).match(re);return m?m[1]:null}function pair(o){var a=document.querySelector('.hd-name');if(!o||!a||mq.matches)return null;var here=clean(location.href),home=clean(a.href),slug=caseOf(o);if(here===home&&slug){var ls=document.querySelectorAll('.tile-a');for(var i=0;i<ls.length;i++)if(caseOf(ls[i].href)===slug){var t=ls[i].closest('.tile');return t?t.querySelector('.tile-frame'):null}return null}if(caseOf(here)&&clean(o)===home)return document.getElementById('vt');return null}function name(el){if(named)named.style.viewTransitionName='';named=el;if(el)el.style.viewTransitionName='vt-shot'}addEventListener('pageswap',function(e){if(e.viewTransition)name(pair(e.activation&&e.activation.entry&&e.activation.entry.url))});addEventListener('pagereveal',function(e){if(!e.viewTransition)return name(null);var n=window.navigation,f=n&&n.activation&&n.activation.from;name(pair(f&&f.url));e.viewTransition.finished.then(function(){name(null)},function(){name(null)})})})()</script>
+  <script type="module" crossorigin src="../../assets/main-DGpockJF.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/main-bp3JKY-L.css">
+  <link rel="stylesheet" href="../../project.css">
+  <link rel="stylesheet" href="../../theme.css">
+  <script src="../../theme.js"></script>
+</head>
+<body>
+<a class="az-skip" href="#content">Skip to content</a><header class="hd"><a class="hd-name" href="../../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#254be5" d="M0 6 13 0l13 6v14l-13 6L0 20z"/><path d="m4 9 5 3v3l-5 1m8 4 10-5" stroke="white" stroke-width="2.3" fill="none"/></svg>Thomas Emnetu</a><nav class="hd-nav" aria-label="Site"><a href="../../">Work</a><a href="../../about/">About</a><a href="../../writing/">Writing</a><button type="button" class="theme-toggle" aria-label="Dark mode" hidden></button></nav></header><span id="content" tabindex="-1"></span><main class="cs"><article class="study" data-project="oracle">
+    <div class="reader"><nav class="chapters" data-chapters aria-label="On this page">
+    <button type="button" aria-expanded="false" aria-controls="chapter-list">On this page <span></span></button>
+    <div id="chapter-list"><a href="#overview">Overview</a><a href="#decision">Before and after</a><a href="#choosing">Interviews</a><a href="#finder">First attempt</a><a href="#week">Seven days</a><a href="#study">Testing</a></div>
+  </nav>
+    <div class="reader-body"><div id="overview"><div id="vt"><div class="sb" data-sb="oracle-select" data-focus="{&quot;*&quot;:[1205,140,648]}" style="--za:1;--H:1080;--zx:1205;--zy:140;--zw:648">
+    <div class="sb-frame"><div class="stage" data-stage data-work style="--ar:1920/1080"><div class="stage-in"><div class="or" id="oracle-select-full" data-sandbox="oracle-select" data-state="open">
+  <div class="or-hero">
+    <div class="or-art" aria-hidden="true"></div>
+    <p class="or-meta"><span class="or-dot" aria-hidden="true"></span><span class="or-upd">Updated for Release 21B</span></p>
+    <h2 class="or-title">Select Single</h2>
+    <p class="or-lead">Compact and organized way to present a list of options.</p>
+    <p class="or-body">It can be used to choose one value from a list of three or more values,<br>searching and creating a new value if no matches are found in the list.</p>
+    <span class="or-jet">JET</span>
+    <div class="or-cm or-cm--select" aria-hidden="true"></div>
+    <div class="or-cm or-cm--list" aria-hidden="true"></div>
+    <div class="or-field">
+      <div class="or-combo">
+        <label class="or-label" for="oracle-select-full-in">Make</label>
+        <input class="or-input" id="oracle-select-full-in" type="text" role="combobox" aria-expanded="true" aria-controls="oracle-select-full-lb" aria-autocomplete="list" aria-activedescendant="oracle-select-full-o3" autocomplete="off" spellcheck="false">
+        <button class="or-caret-btn" type="button" tabindex="-1" aria-label="Show makes" data-caret><svg class="or-caret" viewBox="0 0 15 7" aria-hidden="true"><path d="M0 0h15L7.5 7z"/></svg></button>
+      </div>
+      <ul class="or-list" id="oracle-select-full-lb" role="listbox" aria-label="Make" tabindex="-1"><li class="or-opt" id="oracle-select-full-o0" role="option" aria-selected="false" data-i="0">Acura</li><li class="or-opt" id="oracle-select-full-o1" role="option" aria-selected="false" data-i="1">Alfa Romeo</li><li class="or-opt" id="oracle-select-full-o2" role="option" aria-selected="false" data-i="2">Audi</li><li class="or-opt is-active" id="oracle-select-full-o3" role="option" aria-selected="false" data-i="3">BMW</li><li class="or-opt" id="oracle-select-full-o4" role="option" aria-selected="false" data-i="4">Buick</li><li class="or-opt" id="oracle-select-full-o5" role="option" aria-selected="false" data-i="5">Subaru</li><li class="or-opt" id="oracle-select-full-o6" role="option" aria-selected="false" data-i="6">Tesla</li><li class="or-opt" id="oracle-select-full-o7" role="option" aria-selected="false" data-i="7">Volkswagen</li></ul>
+    </div>
+    <ol class="or-pager" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li><li></li><li></li></ol>
+  </div>
+  <h3 class="or-h3">Configurations</h3>
+</div></div></div></div>
+    <div class="sb-bar">
+      <span class="sb-hint" aria-live="polite">Choose a make</span>
+      
+      <button type="button" class="sb-btn sb-reset" data-reset aria-label="Reset" title="Reset"><svg class="sb-ico" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M16 10A6 6 0 0 0 5.53 6H7.5a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 1 0v1.6a7 7 0 1 1-1.98 4.36.5.5 0 0 1 1 .08L4 10a6 6 0 0 0 12 0"/></svg><span class="sb-lbl" aria-hidden="true">Reset</span></button>
+    </div>
+    <div class="sb-map"><button type="button" data-map aria-pressed="false" class="sb-map-lbl">Whole screen</button>
+      <div class="sb-map-th"><div class="sb-map-in" inert aria-hidden="true"><div class="stage" data-stage data-work style="--ar:1920/1080"><div class="stage-in"><div class="or" id="oracle-select-map" data-sandbox="oracle-select" data-state="open" aria-hidden="true">
+  <div class="or-hero">
+    <div class="or-art" aria-hidden="true"></div>
+    <p class="or-meta"><span class="or-dot" aria-hidden="true"></span><span class="or-upd">Updated for Release 21B</span></p>
+    <h2 class="or-title">Select Single</h2>
+    <p class="or-lead">Compact and organized way to present a list of options.</p>
+    <p class="or-body">It can be used to choose one value from a list of three or more values,<br>searching and creating a new value if no matches are found in the list.</p>
+    <span class="or-jet">JET</span>
+    <div class="or-cm or-cm--select" aria-hidden="true"></div>
+    <div class="or-cm or-cm--list" aria-hidden="true"></div>
+    <div class="or-field">
+      <div class="or-combo">
+        <label class="or-label" for="oracle-select-map-in">Make</label>
+        <input class="or-input" id="oracle-select-map-in" type="text" role="combobox" aria-expanded="true" aria-controls="oracle-select-map-lb" aria-autocomplete="list" aria-activedescendant="oracle-select-map-o3" autocomplete="off" spellcheck="false" tabindex="-1">
+        <button class="or-caret-btn" type="button" tabindex="-1" aria-label="Show makes" data-caret><svg class="or-caret" viewBox="0 0 15 7" aria-hidden="true"><path d="M0 0h15L7.5 7z"/></svg></button>
+      </div>
+      <ul class="or-list" id="oracle-select-map-lb" role="listbox" aria-label="Make" tabindex="-1"><li class="or-opt" id="oracle-select-map-o0" role="option" aria-selected="false" data-i="0">Acura</li><li class="or-opt" id="oracle-select-map-o1" role="option" aria-selected="false" data-i="1">Alfa Romeo</li><li class="or-opt" id="oracle-select-map-o2" role="option" aria-selected="false" data-i="2">Audi</li><li class="or-opt is-active" id="oracle-select-map-o3" role="option" aria-selected="false" data-i="3">BMW</li><li class="or-opt" id="oracle-select-map-o4" role="option" aria-selected="false" data-i="4">Buick</li><li class="or-opt" id="oracle-select-map-o5" role="option" aria-selected="false" data-i="5">Subaru</li><li class="or-opt" id="oracle-select-map-o6" role="option" aria-selected="false" data-i="6">Tesla</li><li class="or-opt" id="oracle-select-map-o7" role="option" aria-selected="false" data-i="7">Volkswagen</li></ul>
+    </div>
+    <ol class="or-pager" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li><li></li><li></li></ol>
+  </div>
+  <h3 class="or-h3">Configurations</h3>
+</div></div></div></div><span class="sb-map-box"></span>
+        <span class="sb-map-ico" aria-hidden="true"><svg class="sb-map-max" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M12.4 3c.33 0 .6.27.6.6v4.9a.5.5 0 0 1-1 0V4.7L4.7 12h3.8a.5.5 0 0 1 0 1H3.6a.6.6 0 0 1-.6-.6V7.5a.5.5 0 0 1 1 0v3.8L11.3 4H7.5a.5.5 0 0 1 0-1z"/></svg><svg class="sb-map-min" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M13.85 2.85a.5.5 0 0 0-.7-.7L10 5.29V3.5a.5.5 0 0 0-1 0v2.9c0 .33.27.6.6.6h2.9a.5.5 0 0 0 0-1h-1.8zM6.5 13a.5.5 0 0 1-.5-.5v-1.8l-3.15 3.15a.5.5 0 0 1-.7-.7L5.29 10H3.5a.5.5 0 0 1 0-1h2.9c.33 0 .6.27.6.6v2.9a.5.5 0 0 1-.5.5"/></svg></span>
+      </div>
+    </div>
+  </div></div>
+    <header class="headline">
+    <h1>Redwood guidelines</h1>
+    <dl class="credit"><div><dt>My role</dt><dd>Product designer</dd></div><div><dt>Company</dt><dd>Oracle</dd></div><div><dt>Collaborator</dt><dd>Sandra Barbosa</dd></div><div><dt>Year</dt><dd>2023</dd></div></dl>
+    <p>When does a dropdown need search? Oracle designers had to read pages of guidance to decide. We put working examples on the page so they could feel the difference.</p>
+  </header>
+    </div><section class="chapter" id="decision">
+    <div class="chapter-intro">
+      <h2>Let the component explain the rule</h2>
+      <div><p>In 13 interviews, 85% said the guidelines had too much text. Even a simple choice between two dropdowns meant reading a page about forms.</p></div>
+    </div>
+    <div class="plates compare"><div class="plate-row" style="--image-columns:minmax(0,480fr) minmax(0,471.7241379310345fr);--image-width:951.7241379310344px"><figure><figcaption><strong>Before</strong> Read the rules for forms and inputs.</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Read the rules for forms and inputs." data-board="Read the rules for forms and inputs." data-center="332,367">
+    <picture><source type="image/avif" srcset="../../assets/d4ecbedab4-DxeMnPC2.avif"><img class="" src="../../assets/d4ecbedab4-DqTaqJKx.webp" width="960" height="570" style="max-width:480px" alt="Before: the old text-heavy 'Forms and inputs' documentation page." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 960 570" aria-hidden="true">
+      <rect x="54" y="222" width="556" height="290" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button></figure><figure><figcaption><strong>After</strong> Compare a short list with a searchable one.</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Compare a short list with a searchable one." data-board="Compare a short list with a searchable one." data-center="1389,631">
+    <picture><source type="image/avif" srcset="../../assets/64f9fbb19f-xnCkMsqx.avif"><img class="" src="../../assets/64f9fbb19f-CuAVoVjc.webp" width="1920" height="1160" style="max-width:960px" alt="Redwood 'Configurations' page: two Select Single variants shown side by side as live specimens." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 1920 1160" aria-hidden="true">
+      <rect x="1212" y="574" width="354" height="114" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button></figure></div></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </section><section class="chapter" id="choosing">
+    <div class="chapter-intro">
+      <h2>Finding a component was only half the task</h2>
+      <div><p>Seven task-based interviews showed how much reading it took to choose a component. When we tested our prototype, some designers couldn’t tell the two dropdowns apart or find the button to expand an example.</p></div>
+    </div>
+    
+    
+    
+    
+    <div class="plates"><div class="plate-row" style="--image-columns:minmax(0,480fr) minmax(0,340.078431372549fr);--image-width:820.078431372549px"><figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Conflicting guidance made choices harder." data-board="Conflicting guidance made choices harder.">
+    <picture><source type="image/avif" srcset="../../assets/f8c7674681-CZCzqqGy.avif"><img class="" src="../../assets/f8c7674681-BpvRBGX0.webp" width="960" height="542" style="max-width:480px" alt="Slide: overview of pain points mapped to user goals (find, understand and choose, build and extend)." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption>Conflicting guidance made choices harder.</figcaption></figure><figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge We marked the look-alike options as a priority." data-board="We marked the look-alike options as a priority.">
+    <picture><source type="image/avif" srcset="../../assets/15e13afe2c-BzC2YwPb.avif"><img class="" src="../../assets/15e13afe2c-DCCuUPIO.webp" width="1280" height="1020" style="max-width:640px" alt="Synthesis notes: findings to apply, with a highlighted block about component confusion." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption>We marked the look-alike options as a priority.</figcaption></figure></div></div>
+    
+    
+    
+    
+    
+    
+    
+    
+  </section><section class="chapter" id="finder">
+    <div class="chapter-intro">
+      <h2>I tried asking questions first</h2>
+      <div><p>My first idea was a finder. Designers could describe their task instead of guessing a component’s name.</p></div>
+    </div>
+    
+    
+    
+    
+    <div class="plates"><div class="plate-row" style="--image-columns:minmax(0,475.17241379310343fr) minmax(0,640fr);--image-width:1115.1724137931035px"><figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Sketching a path through the questions." data-board="Sketching a path through the questions.">
+    <picture><source type="image/avif" srcset="../../assets/a964863ee4-BSZ7A8rI.avif"><img class="" src="../../assets/a964863ee4-DWwBRGae.webp" width="960" height="696" style="max-width:480px" alt="Whiteboard photo: 'Guided search' sketches and flow notes." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption>Sketching a path through the questions.</figcaption></figure><figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge The finder was outside the project’s scope." data-board="The finder was outside the project’s scope.">
+    <picture><source type="image/avif" srcset="../../assets/3fd5791555-C9KggcNl.avif"><img class="" src="../../assets/3fd5791555-BtF1UeAC.webp" width="1280" height="689" style="max-width:640px" alt="Iteration 1: natural-language guided search form ('What can I help you find today?'), later cut as out of scope." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption>The finder was outside the project’s scope.</figcaption></figure></div></div>
+    
+    
+    
+    
+    
+    
+    
+    
+  </section><section class="chapter" id="week">
+    <div class="chapter-intro">
+      <h2>A week to start over</h2>
+      <div><p>The finder was out of scope. My second pass, adding examples to the old layout, was too cautious. With seven days left, I wondered whether I was good enough to be at Oracle.</p><p>I asked senior visual designers for help. They showed me how to use a grid to keep a working example, its parts and the reasons to use it together.</p></div>
+    </div>
+    
+    
+    
+    
+    <div class="plates"><figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Working out the order of the page." data-board="Working out the order of the page.">
+    <picture><source type="image/avif" srcset="../../assets/c29ec338f8-D1bkpWUt.avif"><img class="" src="../../assets/c29ec338f8-CflT91F7.webp" width="2560" height="1019" style="max-width:1280px" alt="Panoramic strip of low-fidelity wireframes on yellow paper." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption>Working out the order of the page.</figcaption></figure><div class="plate-row" style="--image-columns:minmax(0,595.8620689655172fr) minmax(0,640fr);--image-width:1235.8620689655172px"><figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Handwritten notes point to the control." data-board="Handwritten notes point to the control.">
+    <picture><source type="image/avif" srcset="../../assets/efbade1e9d-xqdqguUW.avif"><img class="" src="../../assets/efbade1e9d-bC8s2zGe.webp" width="1920" height="1160" style="max-width:960px" alt="Interactive guideline hero for 'Select Single' on a deep teal background with cursive coach marks." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption>Handwritten notes point to the control.</figcaption></figure><figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Related components sit within reach." data-board="Related components sit within reach.">
+    <picture><source type="image/avif" srcset="../../assets/7b79ff5aa3-DzxYPqn6.avif"><img class="" src="../../assets/7b79ff5aa3-BGG5FFXI.webp" width="1280" height="720" style="max-width:640px" alt="Specimen cards: Select Single, Search &amp; LOV, List layout, and table layout variants with anatomy and specs." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption>Related components sit within reach.</figcaption></figure></div></div>
+    
+    
+    
+    
+    
+    
+    
+    
+  </section><section class="chapter" id="study">
+    <div class="chapter-intro">
+      <h2>Could designers choose faster?</h2>
+      <div><p>I asked designers to choose controls for a research request form. I timed the task and repeated the questions from our first interviews.</p></div>
+    </div>
+    
+    
+    
+    
+    <div class="plates single"><figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge The page participants used in the test." data-board="The page participants used in the test.">
+    <picture><source type="image/avif" srcset="../../assets/53a719f8c3-aK7e_v_V.avif"><img class="" src="../../assets/53a719f8c3-Daq8XKEq.webp" width="960" height="573" style="max-width:480px" alt="Usability test prototype: 'Simple Create and Edit' page template." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption>The page participants used in the test.</figcaption></figure></div>
+    
+    
+    
+    
+    
+    <figure class="participant"><blockquote>“This is a lot more usable than having a pdf”</blockquote><figcaption>Test participant</figcaption></figure>
+    <table class="measures">
+    <thead><tr><th scope="col">In testing</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <tbody><tr><th scope="row">Average task time</th><td>1m 12s</td><td>20s</td></tr><tr><th scope="row">Comprehension, out of 5</th><td>3.5</td><td>4.5</td></tr><tr><th scope="row">Positive experience</th><td>0%</td><td>100%</td></tr></tbody>
+  </table>
+    <p class="outcome">In the 30 days after the guidelines went live, Figma component insertions rose from 657K to 1.1M. <a href="https://redwood.oracle.com">Redwood at Oracle</a></p>
+  </section></div>
+  </div><dialog class="image-viewer" aria-labelledby="image-title">
+    <div class="viewer-bar"><strong id="image-title"></strong>
+      <button type="button" data-size>Actual size</button>
+      <form method="dialog"><button aria-label="Close image" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
+    </div>
+    <div class="viewer-art" role="region" aria-labelledby="image-title"></div>
+  </dialog>
+    <nav class="cs-next" aria-label="Next project"><a href="../../work/microsoft/"><small>Next project</small>Copilot for dataflows</a></nav>
+    </article></main><footer class="ft"><a href="mailto:thomasemnetu@icloud.com">Email</a>
+    <a href="https://www.linkedin.com/in/thomasemnetu" rel="noopener">LinkedIn</a>
+    
+    <a href="https://x.com/Thomasemn">Twitter</a></footer><script>(function(){var W=1920;function f(e){var w=e.clientWidth;if(w)e.style.setProperty('--s',String(w/W))}function g(s){var fr=s.querySelector('.sb-frame'),fw=parseFloat(s.style.getPropertyValue('--zw'));if(fr&&fw&&fr.clientWidth)s.style.setProperty('--sf',String(fr.clientWidth/fw))}var els=document.querySelectorAll('[data-stage]'),sbs=document.querySelectorAll('[data-focus]');els.forEach(f);sbs.forEach(g);if('ResizeObserver'in window){var ro=new ResizeObserver(function(es){es.forEach(function(x){var t=x.target;if(t.hasAttribute('data-stage'))f(t);else g(t.closest('[data-focus]'))})});els.forEach(function(e){ro.observe(e)});sbs.forEach(function(s){var fr=s.querySelector('.sb-frame');if(fr)ro.observe(fr)})}})()</script>
+</body>
+</html>

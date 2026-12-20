@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<title>I've Been Drinking the AI Kool-Aid…and I Love It — Thomas Emnetu</title>
+<meta name="description" content="My first multi-agent swarm, and why the bottleneck was how I structured the problem.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fcfcfa">
+<script>(function(){var mq=matchMedia('(max-width: 760px)'),named=null,re=new RegExp('/work/([^/]+)/$');function clean(u){return String(u||'').replace(/[?#].*$/,'').replace(/index\.html$/,'')}function caseOf(u){var m=clean(u).match(re);return m?m[1]:null}function pair(o){var a=document.querySelector('.hd-name');if(!o||!a||mq.matches)return null;var here=clean(location.href),home=clean(a.href),slug=caseOf(o);if(here===home&&slug){var ls=document.querySelectorAll('.tile-a');for(var i=0;i<ls.length;i++)if(caseOf(ls[i].href)===slug){var t=ls[i].closest('.tile');return t?t.querySelector('.tile-frame'):null}return null}if(caseOf(here)&&clean(o)===home)return document.getElementById('vt');return null}function name(el){if(named)named.style.viewTransitionName='';named=el;if(el)el.style.viewTransitionName='vt-shot'}addEventListener('pageswap',function(e){if(e.viewTransition)name(pair(e.activation&&e.activation.entry&&e.activation.entry.url))});addEventListener('pagereveal',function(e){if(!e.viewTransition)return name(null);var n=window.navigation,f=n&&n.activation&&n.activation.from;name(pair(f&&f.url));e.viewTransition.finished.then(function(){name(null)},function(){name(null)})})})()</script>
+  <script type="module" crossorigin src="../../assets/main-DGpockJF.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/main-bp3JKY-L.css">
+  <link rel="stylesheet" href="../../story.css">
+  <link rel="stylesheet" href="../../theme.css">
+  <script src="../../theme.js"></script>
+</head>
+<body id="top">
+<a class="az-skip" href="#content">Skip to content</a><header class="hd"><a class="hd-name" href="../../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#254be5" d="M0 6 13 0l13 6v14l-13 6L0 20z"/><path d="m4 9 5 3v3l-5 1m8 4 10-5" stroke="white" stroke-width="2.3" fill="none"/></svg>Thomas Emnetu</a><nav class="hd-nav" aria-label="Site"><a href="../../">Work</a><a href="../../about/">About</a><a href="../../writing/" aria-current="page">Writing</a><button type="button" class="theme-toggle" aria-label="Dark mode" hidden></button></nav></header><span id="content" tabindex="-1"></span>
+<main class="essay">
+  <article>
+    <header>
+      <h1>I've Been Drinking the AI Kool-Aid…and I Love It</h1>
+      <p><time datetime="2026-02-07">February 7, 2026</time> on <a href="https://thegradient.ink/posts/embracing-ai-agents/" rel="noopener">Gradient.</a></p>
+    </header>
+    <details><summary>On this page</summary><nav aria-label="On this page"><a href="#i-was-overly-pessimistic-about-ai-for-a-while">I was overly pessimistic about AI for a while.</a><a href="#i-deployed-my-first-multi-agent-swarm">I deployed my first multi-agent swarm</a><a href="#im-not-here-to-be-a-grifter">I&#39;m not here to be a grifter</a><a href="#why-this-matters">Why this matters</a><a href="#the-part-im-grappling-with">The part I&#39;m grappling with</a><a href="#history-as-context">History as context</a><a href="#what-im-doing-about-it">What I&#39;m doing about it</a><a href="#the-uncomfortable-truth">The uncomfortable truth</a><a href="#my-perspective">My perspective</a></nav></details>
+    <div class="prose"><h2 id="i-was-overly-pessimistic-about-ai-for-a-while">I was overly pessimistic about AI for a while.</h2><p>I harped on the harms, ethical shortcomings, the ways this tech could be misused or cause real damage.</p>
+<p>I still hold those concerns. </p>
+<p>I assure you they haven&#39;t disappeared.</p>
+<p>But I had a profound experience this week that shifted something fundamental in how I&#39;m thinking about this.</p>
+<h2 id="i-deployed-my-first-multi-agent-swarm">I deployed my first multi-agent swarm</h2><p>I had a vague product idea. No detailed spec, just a rough concept.</p>
+<p>I set up a simple multi-agent system as the following:</p>
+<ul>
+<li>PM agent to define scope</li>
+<li>backend agent to build server side</li>
+<li>frontend agent to handle the UI</li>
+<li>QA agent to catch issues</li>
+</ul>
+<p>Then I stepped back.</p>
+<p>For over 30 minutes, I didn&#39;t touch my keyboard; after enabling auto-approval for the session.</p>
+<p>The agents coordinated. Delegated tasks to each other. Built a database schema. Wrote frontend code. When things broke, they debugged and self-corrected.</p>
+<p>In under an hour, I had a working product. Backend running, UI rendering, everything functional end-to-end.</p>
+<p>I&#39;ve tried AI coding tools before, but this was fundamentally different. Don&#39;t get me wrong, the output wasn&#39;t perfect production level code. But the autonomous <strong>coordination</strong> actually worked.</p>
+<h2 id="im-not-here-to-be-a-grifter">I&#39;m not here to be a grifter</h2><p>I&#39;m not gonna sell you a dream that &quot;AI will replace all developers&quot; or &quot;everyone can build anything now&quot;; though the latter is becoming increasingly true.</p>
+<p>Let me be clear. The system isn&#39;t magic. It made mistakes. It wrote code that needed refactoring.</p>
+<p>But what surprised me was how the bottleneck wasn&#39;t at all the models capabilities.</p>
+<p>It was <strong>how I structured the problem.</strong></p>
+<p>When I gave clear, specific scopes to each agent, they executed extraordinarily well. </p>
+<p>Conversely, when I was vague, it caused them to spiral, still producing working code, but their bar for quality dropped.</p>
+<p>The quality of output correlated directly with the quality of problem decomposition.</p>
+<p>That&#39;s a different skill than writing code.</p>
+<p>It&#39;s effectively architecting systems in an organized feedback loop.</p>
+<h2 id="why-this-matters">Why this matters</h2><p>We often discuss AI progress in terms of model capabilities. </p>
+<p>Which frontier model reasons the best, creates the best outputs, has the highest benchmark scores, etc.</p>
+<p>But they&#39;ve improved so much in the past 12 months, that you can disregard any marginal gains you may receive by using a specific LLM. </p>
+<figure>
+  <button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge SWE Benchmark Results" data-board="SWE Benchmark Results">
+    <picture><source type="image/avif" srcset="../../assets/w-agentic-coding-1021-CNX3CzsW.avif">
+      <img class="" src="../../assets/w-agentic-coding-1021-Bm_D4cxK.webp" width="1021" height="1039" style="max-width:510px" alt="SWE Benchmark Results" loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  <figcaption>Data from the SWE Benchmark that evaluates if LLMs can resolve GitHub Issues. Measures agentic reasoning.</figcaption>
+</figure><p>Orchestration is becoming the most valuable skill, i.e. systems thinking.</p>
+<p>Multi-agent systems aren&#39;t new conceptually. The idea of breaking work into specialized sub-tasks and coordinating them has been around for years.</p>
+<p>What changed is that the models are now good enough (and inference is cheap enough) that orchestration actually works at a practical level.</p>
+<p><a href="https://claude.com/customers/spotify" target="_blank" rel="noopener noreferrer">Spotify is now using this in production to resolve errors and conflicts.</a> It&#39;s become a critical part of their workflow, freeing up developer time for bigger-picture efforts.</p>
+<p>The economics finally make sense.</p>
+<h2 id="the-part-im-grappling-with">The part I&#39;m grappling with</h2><p>This creates real questions I don&#39;t have answers to yet.</p>
+<p>If the skill shifts from <em>writing code</em> to <em>decomposing problems and directing agents</em> what does expertise mean?</p>
+<p>How do we maintain quality when the barrier to shipping is this low?</p>
+<p>What happens when non-technical people can orchestrate complex systems without understanding what&#39;s happening under the hood?</p>
+<p>For a period of time, I believed this transition would be fairly gradual. </p>
+<p>Models getting better over years, causing workflows to evolve incrementally, giving folks time to adapt to the changes.</p>
+<p>But watching a multi-agent system go from nothing to a working product in an hour makes me realize the shift is more discontinuous than I expected.</p>
+<p>At some point, you have to reflect on whether you are adapting or resisting.</p>
+<hr>
+<h2 id="history-as-context">History as context</h2><p>Developers used punch cards to program from the 1940s-1970s.</p>
+<figure>
+  <button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Punch Card Computer" data-board="Punch Card Computer">
+    <picture><source type="image/avif" srcset="../../assets/w-punchcard-1280-CKJxlQW6.avif">
+      <img class="" src="../../assets/w-punchcard-1280-BXForE5K.webp" width="1280" height="853" style="max-width:640px" alt="Punch Card Computer" loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  <figcaption>IBM keypunch machine used to punch holes into paper cards for early computer data entry and programming</figcaption>
+</figure><p>When CLIs and GUIs became standard, their expertise didn&#39;t disappear. </p>
+<p>It simply evolved.</p>
+<p>The ones who &quot;adapted&quot; were not the ones who memorized punch card syntax. </p>
+<p>They were the ones who understood the underlying problems &amp; learned the new abstractions.</p>
+<p>Same pattern playing out again, just a different font.</p>
+<p>The abstractions are shifting. The problems remain.</p>
+<h2 id="what-im-doing-about-it">What I&#39;m doing about it</h2><p>I&#39;m experimenting deliberately.</p>
+<p>Reading everything I can. Building small swarms. Analyzing their points of failure. Talking to people who understand multi-agent architecture at a deeper level than I do.</p>
+<p>Not at all because I&#39;m trying to stay ahead or worried about being left behind.</p>
+<p>But because I&#39;m genuinely trying to understand what&#39;s actually possible versus what&#39;s hype.</p>
+<p>And because the gap between demos and production reality is often massive.</p>
+<h2 id="the-uncomfortable-truth">The uncomfortable truth</h2><p>I titled this &quot;I&#39;ve been drinking the AI kool-aid&quot; because that&#39;s what it feels like.</p>
+<p>I&#39;m more optimistic about multi-agent systems than I expected to be.</p>
+<p>But optimism without critical examination is just hype.</p>
+<p>So what I&#39;m closely studying and paying attention to is:</p>
+<ul>
+<li>How do these systems maintain context over longer sessions (i.e. days/weeks)?</li>
+<li>What is most optimal memory architecture to enable execution of more complex work?</li>
+<li>When one agent makes a mistake, how does that cascade through the system?</li>
+</ul>
+<p>These are some of the problems exciting me that&#39;ve yet to be solved in the industry. </p>
+<h2 id="my-perspective">My perspective</h2><p>I have no idea where this goes from here.</p>
+<p>But I just experienced something that changed how I think about what&#39;s possible with current technology. It was imperative that I share it.</p>
+<p>Right now, with the tools that exist today, anyone can semantically orchestrate an autonomous multi-agent swarm that builds working software in less than an hour.</p>
+<p>That&#39;s worth your attention. Especially if you work in tech or aspire to.</p>
+<p>The nature of the work is changing faster than most can adjust. </p>
+<p>So what does this mean for us?</p>
+<p>I&#39;m honestly trying to worry less about that.</p>
+<p>I&#39;m much more concerned with challenging myself and feeding my curiosity, so my skills don&#39;t atrophy.  </p>
+<p>more from me soon</p>
+</div>
+  </article>
+  <nav class="essay-end" aria-label="After the article">
+    <a href="../"><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M9.16 16.87a.5.5 0 1 0 .67-.74L3.67 10.5H17.5a.5.5 0 0 0 0-1H3.67l6.16-5.63a.5.5 0 0 0-.67-.74L2.24 9.44a.75.75 0 0 0 0 1.11z"/></svg> All writing</a>
+    <a href="#top">Back to top <svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 13.5a.5.5 0 0 0 1 0V3.8l3.63 4.03a.5.5 0 0 0 .74-.66l-4.5-5a.5.5 0 0 0-.74 0l-4.5 5a.5.5 0 0 0 .74.66L7.5 3.8z"/></svg></a>
+  </nav>
+  <dialog class="image-viewer" aria-labelledby="image-title">
+    <div class="viewer-bar"><strong id="image-title"></strong>
+      <button type="button" data-size>Actual size</button>
+      <form method="dialog"><button aria-label="Close image" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
+    </div>
+    <div class="viewer-art" role="region" aria-labelledby="image-title"></div>
+  </dialog>
+</main>
+<footer class="ft"><a href="mailto:thomasemnetu@icloud.com">Email</a>
+    <a href="https://www.linkedin.com/in/thomasemnetu" rel="noopener">LinkedIn</a>
+    
+    <a href="https://x.com/Thomasemn">Twitter</a></footer>
+</body>
+</html>
