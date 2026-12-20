@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#fcfcfa">
 <link rel="expect" href="#vt" blocking="render">
 <script>(function(){var mq=matchMedia('(max-width: 760px)'),named=null,re=new RegExp('/work/([^/]+)/$');function clean(u){return String(u||'').replace(/[?#].*$/,'').replace(/index\.html$/,'')}function caseOf(u){var m=clean(u).match(re);return m?m[1]:null}function pair(o){var a=document.querySelector('.hd-name');if(!o||!a||mq.matches)return null;var here=clean(location.href),home=clean(a.href),slug=caseOf(o);if(here===home&&slug){var ls=document.querySelectorAll('.tile-a');for(var i=0;i<ls.length;i++)if(caseOf(ls[i].href)===slug){var t=ls[i].closest('.tile');return t?t.querySelector('.tile-frame'):null}return null}if(caseOf(here)&&clean(o)===home)return document.getElementById('vt');return null}function name(el){if(named)named.style.viewTransitionName='';named=el;if(el)el.style.viewTransitionName='vt-shot'}addEventListener('pageswap',function(e){if(e.viewTransition)name(pair(e.activation&&e.activation.entry&&e.activation.entry.url))});addEventListener('pagereveal',function(e){if(!e.viewTransition)return name(null);var n=window.navigation,f=n&&n.activation&&n.activation.from;name(pair(f&&f.url));e.viewTransition.finished.then(function(){name(null)},function(){name(null)})})})()</script>
-  <script type="module" crossorigin src="../../assets/main-D6QGrTuB.js"></script>
-  <link rel="stylesheet" crossorigin href="../../assets/main-bp3JKY-L.css">
+  <script type="module" crossorigin src="../../assets/main-CCS01Dmj.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/main-CTNIEYv8.css">
   <link rel="stylesheet" href="../../project.css">
   <link rel="stylesheet" href="../../theme.css">
   <script src="../../theme.js"></script>
@@ -25,8 +25,8 @@
   </nav>
     <div class="reader-body">
       <div id="overview"><div id="vt" class="az-loop--desktop opening-loop"><div class="az-frame" style="--ar:2560/1440" data-loop>
-      <video src="../../assets/desktop-1-CFvtlnUR.mp4" poster="../../assets/desktop-1-D7bFzCuv.webp" width="2560" height="1440" autoplay muted loop playsinline loading="lazy" disablepictureinpicture disableremoteplayback onloadstart="this.loop=false" onloadedmetadata="this.loop=true" controls aria-labelledby="az-desktop-1-title" aria-describedby="az-desktop-1-d"></video>
-      <button type="button" class="az-pp" aria-label="Play Day 0 and day 30" data-title="Day 0 and day 30"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <video src="../../assets/desktop-1-CFvtlnUR.mp4" poster="../../assets/desktop-1-D7bFzCuv.webp" width="2560" height="1440" preload="auto" muted loop playsinline loading="lazy" disablepictureinpicture disableremoteplayback onloadstart="this.loop=false" onloadedmetadata="this.loop=true" aria-labelledby="az-desktop-1-title" aria-describedby="az-desktop-1-d"></video>
+      <button type="button" class="az-pp" aria-label="Play Day 0 and day 30" data-title="Day 0 and day 30" hidden><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
       <span id="az-desktop-1-d" hidden>Day 0 to day 30: the empty dashboard gets its first asset, then fills with 30 days of data and a Copilot Analysis summary.</span>
     </div></div>
         <header class="headline">
@@ -96,8 +96,8 @@
       <section class="az-loop az-loop--desktop" id="az-desktop-2" aria-labelledby="az-desktop-2-title">
     <div class="az-beat"><h2 id="az-desktop-2-title">What’s behind the temperature swings?</h2><p>Mateo opens Copilot beside the dashboard and widens the panel. He picks the Dataflows widget and gets a possible cause for the swings.</p></div>
     <div class="az-frame" style="--ar:2560/1440" data-loop>
-      <video src="../../media/azure-iot.mp4" poster="../../media/azure-iot.webp" width="2560" height="1440" preload="none" muted loop playsinline loading="lazy" disablepictureinpicture disableremoteplayback onloadstart="this.loop=false" onloadedmetadata="this.loop=true" controls aria-labelledby="az-desktop-2-title" aria-describedby="az-desktop-2-d"></video>
-      <button type="button" class="az-pp" aria-label="Play What’s behind the temperature swings?" data-title="What’s behind the temperature swings?"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <video src="../../media/azure-iot.mp4" poster="../../media/azure-iot.webp" width="2560" height="1440" preload="none" muted loop playsinline loading="lazy" disablepictureinpicture disableremoteplayback onloadstart="this.loop=false" onloadedmetadata="this.loop=true" aria-labelledby="az-desktop-2-title" aria-describedby="az-desktop-2-d"></video>
+      <button type="button" class="az-pp" aria-label="Play What’s behind the temperature swings?" data-title="What’s behind the temperature swings?" hidden><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
       <span id="az-desktop-2-d" hidden>Copilot opens beside the dashboard, the panel is dragged wider, and picking the Dataflows widget gives a root-cause explanation.</span>
     </div>
     <div class="az-reason">
@@ -148,8 +148,8 @@
       <section class="az-loop az-loop--desktop" id="az-desktop-3" aria-labelledby="az-desktop-3-title">
     <div class="az-beat"><h2 id="az-desktop-3-title">Does someone need to go out there?</h2><p>Mateo opens Asset Endpoints in a second Copilot tab. Copilot recommends an on-site inspection of the zone.</p></div>
     <div class="az-frame" style="--ar:2560/1440" data-loop>
-      <video src="../../assets/desktop-3-D7Itcnwo.mp4" poster="../../assets/desktop-3-BBI7wRV-.webp" width="2560" height="1440" preload="none" muted loop playsinline loading="lazy" disablepictureinpicture disableremoteplayback onloadstart="this.loop=false" onloadedmetadata="this.loop=true" controls aria-labelledby="az-desktop-3-title" aria-describedby="az-desktop-3-d"></video>
-      <button type="button" class="az-pp" aria-label="Play Does someone need to go out there?" data-title="Does someone need to go out there?"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <video src="../../assets/desktop-3-D7Itcnwo.mp4" poster="../../assets/desktop-3-BBI7wRV-.webp" width="2560" height="1440" preload="none" muted loop playsinline loading="lazy" disablepictureinpicture disableremoteplayback onloadstart="this.loop=false" onloadedmetadata="this.loop=true" aria-labelledby="az-desktop-3-title" aria-describedby="az-desktop-3-d"></video>
+      <button type="button" class="az-pp" aria-label="Play Does someone need to go out there?" data-title="Does someone need to go out there?" hidden><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
       <span id="az-desktop-3-d" hidden>A new Copilot tab opens Asset Endpoints, generates insights, and recommends an on-site zone inspection.</span>
     </div>
     <div class="az-reason">
@@ -159,8 +159,8 @@
   </section><section class="az-loop az-loop--desktop" id="az-desktop-4" aria-labelledby="az-desktop-4-title">
     <div class="az-beat"><h2 id="az-desktop-4-title">A maintenance request in Teams</h2><p>Mateo has Copilot draft a request for the on-site engineer and exports it to Teams, ready to send.</p></div>
     <div class="az-frame" style="--ar:2560/1440" data-loop>
-      <video src="../../assets/desktop-4-CX6qC65v.mp4" poster="../../assets/desktop-4-DQc59zVm.webp" width="2560" height="1440" preload="none" muted loop playsinline loading="lazy" disablepictureinpicture disableremoteplayback onloadstart="this.loop=false" onloadedmetadata="this.loop=true" controls aria-labelledby="az-desktop-4-title" aria-describedby="az-desktop-4-d"></video>
-      <button type="button" class="az-pp" aria-label="Play A maintenance request in Teams" data-title="A maintenance request in Teams"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <video src="../../assets/desktop-4-CX6qC65v.mp4" poster="../../assets/desktop-4-DQc59zVm.webp" width="2560" height="1440" preload="none" muted loop playsinline loading="lazy" disablepictureinpicture disableremoteplayback onloadstart="this.loop=false" onloadedmetadata="this.loop=true" aria-labelledby="az-desktop-4-title" aria-describedby="az-desktop-4-d"></video>
+      <button type="button" class="az-pp" aria-label="Play A maintenance request in Teams" data-title="A maintenance request in Teams" hidden><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
       <span id="az-desktop-4-d" hidden>Copilot drafts the maintenance request for the on-site engineer and exports it to Teams.</span>
     </div>
     <div class="az-reason">
@@ -192,24 +192,6 @@
   </dialog></article></main><footer class="ft"><a href="mailto:thomasemnetu@icloud.com">Email</a>
     <a href="https://www.linkedin.com/in/thomasemnetu" rel="noopener">LinkedIn</a>
     <a href="../../thomas-emnetu-resume.pdf" download>Résumé</a>
-    <a href="https://x.com/Thomasemn">Twitter</a></footer><script>{
-  const pending = new IntersectionObserver((entries, observer) => {
-    for (const { target: video, isIntersecting } of entries) {
-      if (video.controls && !isIntersecting) continue;
-      observer.unobserve(video);
-      if (!video.controls || video.played.length) continue;
-      video.autoplay = true;
-      video.preload = 'auto';
-    }
-  });
-  for (const video of document.querySelectorAll('[data-loop] video, [data-tile-loop]')) {
-    if (!video.autoplay) pending.observe(video);
-    video.addEventListener('pause', () => {
-      if (!video.controls || video.ended || document.hidden) return;
-      const { top, bottom } = video.getBoundingClientRect();
-      if (top < innerHeight && bottom > 0) video.autoplay = false;
-    });
-  }
-}</script>
+    <a href="https://x.com/Thomasemn">Twitter</a></footer>
 </body>
 </html>

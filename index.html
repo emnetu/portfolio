@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="./activity-mono.css">
   <link rel="stylesheet" href="./theme.css">
   <script src="./theme.js"></script>
-  <script defer src="./previews.js?v=bff1e7a5156e"></script>
+  <script defer src="./previews.js?v=402ebf901192"></script>
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 </head>
 <body class="folio" id="top">
@@ -104,7 +104,7 @@
           <video data-cut="light" src="./media/autopilots.mp4" poster="./art/autopilots.webp"></video>
           <video data-cut="dark" src="./media/autopilots-dark.mp4" poster="./art/autopilots-dark.webp"></video>
         </template>
-        <video data-tile-loop="Autopilots" autoplay muted loop playsinline controls loading="lazy" disablepictureinpicture disableremoteplayback poster="./art/autopilots.webp"
+        <video data-tile-loop="Autopilots" muted loop playsinline preload="auto" loading="lazy" disablepictureinpicture disableremoteplayback poster="./art/autopilots.webp"
           width="1632" height="1020" aria-label="In the Autopilots chat, the Chief of Staff asks Priya for the beta numbers and Lyra for a launch post, then reads the draft.">
           <script>
             if (document.documentElement.dataset.theme === 'dark') {
@@ -165,7 +165,7 @@
   </li>
 <li class="azure-iot-mobile">
     <div class="project">
-      <span class="scene" data-work><video data-tile-loop autoplay muted loop playsinline controls loading="lazy" disablepictureinpicture disableremoteplayback
+      <span class="scene" data-work><video data-tile-loop muted loop playsinline preload="auto" loading="lazy" disablepictureinpicture disableremoteplayback
         src="./media/azure-iot-mobile.mp4" poster="./media/azure-iot-mobile.webp" width="804" height="1748"
         aria-label="A technician opens the performance overview and checks a fryer on a phone."></video></span>
       <a class="caption" href="./work/azure-iot-mobile/" aria-labelledby="azure-iot-mobile-name">
@@ -211,24 +211,6 @@
     <a href="./thomas-emnetu-resume.pdf" download>Résumé</a>
     <a href="https://x.com/Thomasemn">Twitter</a></div>
     
-  </footer><script>{
-  const pending = new IntersectionObserver((entries, observer) => {
-    for (const { target: video, isIntersecting } of entries) {
-      if (video.controls && !isIntersecting) continue;
-      observer.unobserve(video);
-      if (!video.controls || video.played.length) continue;
-      video.autoplay = true;
-      video.preload = 'auto';
-    }
-  });
-  for (const video of document.querySelectorAll('[data-loop] video, [data-tile-loop]')) {
-    if (!video.autoplay) pending.observe(video);
-    video.addEventListener('pause', () => {
-      if (!video.controls || video.ended || document.hidden) return;
-      const { top, bottom } = video.getBoundingClientRect();
-      if (top < innerHeight && bottom > 0) video.autoplay = false;
-    });
-  }
-}</script>
+  </footer>
 </body>
 </html>
