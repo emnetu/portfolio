@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<title>Azure IoT dashboard — Thomas Emnetu</title>
+<meta name="description" content="On day one, a technician has an empty dashboard. A month later, thousands of readings compete for attention. We designed one layout for both days.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="expect" href="#vt" blocking="render">
+<script>(function(){var mq=matchMedia('(max-width: 760px)'),named=null,re=new RegExp('/work/([^/]+)/$');function clean(u){return String(u||'').replace(/[?#].*$/,'').replace(/index\.html$/,'')}function caseOf(u){var m=clean(u).match(re);return m?m[1]:null}function pair(o){var a=document.querySelector('.hd-name');if(!o||!a||mq.matches)return null;var here=clean(location.href),home=clean(a.href),slug=caseOf(o);if(here===home&&slug){var ls=document.querySelectorAll('.tile-a');for(var i=0;i<ls.length;i++)if(caseOf(ls[i].href)===slug){var t=ls[i].closest('.tile');return t?t.querySelector('.tile-frame'):null}return null}if(caseOf(here)&&clean(o)===home)return document.getElementById('vt');return null}function name(el){if(named)named.style.viewTransitionName='';named=el;if(el)el.style.viewTransitionName='vt-shot'}addEventListener('pageswap',function(e){if(e.viewTransition)name(pair(e.activation&&e.activation.entry&&e.activation.entry.url))});addEventListener('pagereveal',function(e){if(!e.viewTransition)return name(null);var n=window.navigation,f=n&&n.activation&&n.activation.from;name(pair(f&&f.url));e.viewTransition.finished.then(function(){name(null)},function(){name(null)})})})()</script>
+  <script type="module" crossorigin src="../../assets/main-DGpockJF.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/main-bp3JKY-L.css">
+  <link rel="stylesheet" href="../../project.css">
+  <link rel="stylesheet" href="../../theme.css">
+  <script src="../../theme.js"></script>
+</head>
+<body id="top">
+<a class="az-skip" href="#content">Skip to content</a><header class="hd"><a class="hd-name" href="../../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#254be5" d="M0 6 13 0l13 6v14l-13 6L0 20z"/><path d="m4 9 5 3v3l-5 1m8 4 10-5" stroke="white" stroke-width="2.3" fill="none"/></svg>Thomas Emnetu</a><nav class="hd-nav" aria-label="Site"><a href="../../">Work</a><a href="../../about/">About</a><a href="../../writing/">Writing</a><button type="button" class="theme-toggle" aria-label="Dark mode" hidden></button></nav></header><span id="content" tabindex="-1"></span><main class="cs"><article class="study az" data-project="azure-iot">
+    <div class="reader"><nav class="chapters" data-chapters aria-label="On this page">
+    <button type="button" aria-expanded="false" aria-controls="chapter-list">On this page <span></span></button>
+    <div id="chapter-list"><a href="#overview">Overview</a><a href="#shift">First login</a><a href="#design">The widgets</a><a href="#az-desktop-2">Ask about a widget</a><a href="#changes">Before and after</a><a href="#az-desktop-3">Check a second chart</a><a href="#az-desktop-4">Request a repair</a><a href="#handoff">Handoff</a></div>
+  </nav>
+    <div class="reader-body">
+      <div id="overview"><div id="vt" class="az-loop--desktop opening-loop"><div class="az-frame" style="--ar:2560/1440" data-loop>
+      <video src="../../assets/desktop-1-CFvtlnUR.mp4" poster="../../assets/desktop-1-D7bFzCuv.webp" width="2560" height="1440" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls loading="lazy" aria-labelledby="az-desktop-1-title" aria-describedby="az-desktop-1-d"></video>
+      <button type="button" class="az-pp" aria-label="Play Day 0 and day 30" data-title="Day 0 and day 30"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <span id="az-desktop-1-d" hidden>Day 0 to day 30: the empty dashboard gets its first asset, then fills with 30 days of data and a Copilot Analysis summary.</span>
+    </div></div>
+        <header class="headline">
+    <h1>Azure IoT dashboard</h1>
+    <dl class="credit"><div><dt>My role</dt><dd>Design lead · team of five</dd></div><div><dt>Company</dt><dd>Microsoft</dd></div><div><dt>Teammates</dt><dd>2 visual designers</dd><dd>2 interaction designers</dd></div><div><dt>Year</dt><dd>2025</dd></div></dl>
+    <p>On day one, a technician has an empty dashboard. A month later, thousands of readings compete for attention. We designed one layout for both days.</p>
+  </header>
+        <section class="az-section" id="az-desktop-1" aria-labelledby="az-desktop-1-title">
+    <div class="az-beat"><h2 id="az-desktop-1-title">Day 0 and day 30</h2><p>Mateo, a lead technician, adds his first asset. The same dashboard fills with 30 days of readings and a Copilot Analysis summary.</p></div>
+    
+    <div class="az-reason">
+      <p>For someone new like Lucia, we followed the advice from the concept test: keep the layout and change the prompts, starting with Add an asset in the empty widget.</p>
+      
+    </div>
+  </section>
+      </div>
+      <section class="az-section" id="shift">
+        <h2>Where do you start on an empty dashboard?</h2><p>I led four other design students and designed the dashboard widgets. We drew Lucia’s first shift to see where someone who knows the factory could still get lost in the software.</p>
+        <section class="az-person" aria-labelledby="lucia">
+    <div class="az-profile">
+      <span class="az-date">Day 0</span>
+      <h3 id="lucia">Lucia, 32</h3>
+      <p>Site OT Engineer for 3 years</p>
+      <p>Lucia knows her routine. On a new platform she gets no direction at login, long lists with no next step and alerts with no sense of urgency.</p>
+      <p>She needs a guided start, summaries she can scan and a clear place to go next.</p>
+    </div>
+    <ol class="az-panels"><li><figure><picture><source type="image/avif" srcset="../../assets/4105a0a6ab-O8IUqe5t.avif"><img class="" src="../../assets/4105a0a6ab-DkWm_OqU.webp" width="1128" height="904" style="max-width:564px" alt="Hand-drawn storyboard panel: Lucia listens as her manager introduces the IoT platform." loading="lazy" decoding="async"></picture><figcaption>Her plant is moving to a new IoT platform. Her manager gives her a quick tour.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/c41ae51449-ktBZjqRM.avif"><img class="" src="../../assets/c41ae51449-B0bbxyNA.webp" width="952" height="1056" style="max-width:476px" alt="Hand-drawn panel: Lucia looks overwhelmed, surrounded by a diagram, an IoT cloud, a chart and question marks." loading="lazy" decoding="async"></picture><figcaption>Her first login: charts, alerts and terms that don't make sense yet. She doesn't know where to start.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/e8ee0317f4-DqdtBgrL.avif"><img class="" src="../../assets/e8ee0317f4-CxyW7b-9.webp" width="1080" height="1032" style="max-width:540px" alt="Hand-drawn panel: a monitor full of words like assets, servers, machines and asset endpoints, each with a question mark, and Lucia close to tears." loading="lazy" decoding="async"></picture><figcaption>The platform talks about assets and asset endpoints. She's looking for machines and servers.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/fa66176a95-DTJmkR7V.avif"><img class="" src="../../assets/fa66176a95-B8kv2PPN.webp" width="944" height="928" style="max-width:472px" alt="Hand-drawn panel: hands holding documentation scribbled with technical terms, confusion, vague and unfamiliar." loading="lazy" decoding="async"></picture><figcaption>She opens the documentation. It's vague and full of more terms she doesn't know.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/23bce6fedb-CdQq_DT4.avif"><img class="" src="../../assets/23bce6fedb-CJ5HV14D.webp" width="1224" height="888" style="max-width:612px" alt="Hand-drawn panel: a settings screen with an 'Are you sure you want to save these changes?' dialog and a cursor on Yes." loading="lazy" decoding="async"></picture><figcaption>She clicks around to figure it out and changes an important setting without noticing.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/616f7c5936-CdhUTwCl.avif"><img class="" src="../../assets/616f7c5936-10gkxb6a.webp" width="1096" height="1216" style="max-width:548px" alt="Hand-drawn panel: Lucia on the phone in front of a whiteboard explaining what IoT is: sensors, cloud, analytics and screens." loading="lazy" decoding="async"></picture><figcaption>She calls IT. The explanation helps, but it costs her time she needed.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/3ec8c23776-BFTpJpvT.avif"><img class="" src="../../assets/3ec8c23776-ClxaZ6eY.webp" width="712" height="840" style="max-width:356px" alt="Hand-drawn panel: a monitor showing the asset endpoints list, with terminology ticked off and how the system works crossed out." loading="lazy" decoding="async"></picture><figcaption>Now she knows where things are. It still doesn't feel intuitive.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/d17f2d5e5f-DO1Ut69p.avif"><img class="" src="../../assets/d17f2d5e5f-DBrnqOhq.webp" width="1136" height="1232" style="max-width:568px" alt="Hand-drawn panel: a tired Lucia with a thought bubble listing onboarding, intuitive guidance and clearer terminology." loading="lazy" decoding="async"></picture><figcaption>By the end of the day she wants three things: onboarding, clearer terms and guidance.</figcaption></figure></li></ol>
+  </section>
+      </section>
+      <section class="az-section" id="design">
+        <h2>Designing the empty state and the forecast together</h2>
+        <section class="az-study"><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Affinity map" data-board="Affinity map">
+    <picture><source type="image/avif" srcset="../../assets/99023487ca-Bbp6m4lY.avif"><img class="" src="../../assets/99023487ca-DYf0Y84U.webp" width="2400" height="1973" style="max-width:1200px" alt="The team's affinity map: sticky notes grouped under Minimize cognitive load, Personalize, Workflow efficiency, Onboarding, Faster insights, Trust in data, Ethics and security, and Predictive actions." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+          <div><h3>What makes a warning useful?</h3><p>We grouped our research into eight themes on an affinity map. Three shaped the dashboard most: reducing cognitive load, trust in the data and predictive actions.</p><p>For Mateo, that meant seeing a reading, a possible cause and a next step together.</p><p>We also mapped personalization, workflow efficiency, onboarding, faster insights, and ethics and security.</p></div>
+        </section>
+        
+    <section class="az-widgets">
+      <button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Widget wireframes" data-board="Widget wireframes">
+    <picture><source type="image/avif" srcset="../../assets/37358f0959-CmsVXlk_.avif"><img class="" src="../../assets/37358f0959-DfSJ8MJQ.webp" width="2400" height="979" style="max-width:1200px" alt="Thomas's grey lo-fi widget set on a dark canvas: cluster details, operations metrics, network traffic, asset uptime, zone status, events, alerts and four Copilot Analysis cards, each with a drag handle and a resize corner." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+      <div class="az-beat"><h3>My first set of widgets</h3><p>I designed the dashboard widgets. In my first wireframes, every chart and summary card had a handle to move it and a corner to resize it.</p></div>
+    </section>
+    <div class="az-sketches" style="--image-columns:minmax(0,637.5fr) minmax(0,1053.8534728829686fr);--image-width:1691.3534728829686px"><figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Copilot side panel" data-board="Copilot side panel">
+    <picture><source type="image/avif" srcset="../../assets/79cf8c35b9-BT96CY5Z.avif"><img class="" src="../../assets/79cf8c35b9-0pY9CEJx.webp" width="1275" height="1846" style="max-width:637px" alt="Pen sketch of the dashboard: clicking a graph opens an in-line side panel with Copilot's summary, insights and forecast, with red notes about tabs, scalable data and an open side chat." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption><b>Copilot side panel</b>We sketched a way to open a graph and see Copilot’s explanation beside it.</figcaption></figure><figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Site map" data-board="Site map">
+    <picture><source type="image/avif" srcset="../../assets/cd12a40f6d-Cm9quJ7z.avif"><img class="" src="../../assets/cd12a40f6d-BwT0IjgV.webp" width="2400" height="2102" style="max-width:1200px" alt="Site map sketch: the home page branches into widgets, adding widgets and a Copilot chat in a side panel; a second map follows a day 30 user from a chart to Copilot's summary, recommended actions and forecast. A purple note says Copilot summaries, insights and recommendations work at the dashboard level and the widget level." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption><b>Site map</b>The purple note set our rule: Copilot should work on the full dashboard and on any one widget.</figcaption></figure></div>
+    <section class="az-study">
+      <button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Desktop concept test" data-board="Desktop concept test">
+    <picture><source type="image/avif" srcset="../../assets/af35397578-PEihZs-_.avif"><img class="" src="../../assets/af35397578-DZrpG9q8.webp" width="2400" height="1104" style="max-width:1200px" alt="Desktop testing board: the interview script, one row of observations and colour-coded sticky notes for each of five Azure IoT stakeholders, and a column of ideas for improvement." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+      <div><h3>Too many choices</h3><p>Five Azure IoT stakeholders reviewed the desktop concept: a senior UX/UI designer, a senior product designer, an Azure IoT product manager, a Copilot interaction designer and a digital operations experience engineer.</p><p>They wanted forecasts and a first step for empty widgets. Too many choices about how to arrange the dashboard could trip up technicians still learning the terms.</p></div>
+    </section>
+    <section class="az-decision">
+      <h3>Where should Copilot sit?</h3>
+      <p>Two reviewers disagreed. We gave Mateo a summary at a glance and a place to ask follow-up questions.</p>
+      <div><figure>
+        <picture><source type="image/avif" srcset="../../assets/4eace141b8-_ykvR1iQ.avif"><img class="" src="../../assets/4eace141b8-DIjtSPC9.webp" width="1920" height="1080" style="max-width:960px" alt="The Copilot button in the blue header above the open side panel." loading="lazy" decoding="async"></picture>
+        <figcaption><b>Beside the dashboard</b>The Copilot interaction designer wanted a familiar side panel like Word’s. We put a button in the header to open it.</figcaption>
+      </figure><figure>
+        <picture><source type="image/avif" srcset="../../assets/c5d85b48d6-D1DN2qHs.avif"><img class="" src="../../assets/c5d85b48d6-BHPIu1OG.webp" width="1920" height="1080" style="max-width:960px" alt="The Copilot Analysis card calls out two disrupted zones and six failures." loading="lazy" decoding="async"></picture>
+        <figcaption><b>On the dashboard</b>The engineer thought side panels were overused and wanted AI inside the work itself. We also put a Copilot Analysis card directly on the dashboard.</figcaption>
+      </figure></div>
+    </section>
+      </section>
+      <section class="az-loop az-loop--desktop" id="az-desktop-2" aria-labelledby="az-desktop-2-title">
+    <div class="az-beat"><h2 id="az-desktop-2-title">What’s behind the temperature swings?</h2><p>Mateo opens Copilot beside the dashboard and widens the panel. He picks the Dataflows widget and gets a possible cause for the swings.</p></div>
+    <div class="az-frame" style="--ar:2560/1440" data-loop>
+      <video src="../../media/azure-iot.mp4" poster="../../media/azure-iot.webp" width="2560" height="1440" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls loading="lazy" aria-labelledby="az-desktop-2-title" aria-describedby="az-desktop-2-d"></video>
+      <button type="button" class="az-pp" aria-label="Play What’s behind the temperature swings?" data-title="What’s behind the temperature swings?"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <span id="az-desktop-2-d" hidden>Copilot opens beside the dashboard, the panel is dragged wider, and picking the Dataflows widget gives a root-cause explanation.</span>
+    </div>
+    <div class="az-reason">
+      <p>Reviewers asked us to replace pop-ups with a button in the header that opens a side panel for the whole dashboard or a single widget.</p>
+      
+    </div>
+  </section>
+      <section class="az-section" id="changes">
+        <h2>Two changes after testing</h2>
+        <div class="az-study"><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Usability test" data-board="Usability test">
+    <picture><source type="image/avif" srcset="../../assets/3b8e92cbac-Cte9qy4K.avif"><img class="" src="../../assets/3b8e92cbac-BnpALqTQ.webp" width="2400" height="1257" style="max-width:1200px" alt="Usability testing board: research questions, the test script, and a row of colour-coded sticky notes for each of four participants, split into desktop and mobile." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+          <div><p>Between 28 April and 2 May 2025, four people at Microsoft tried the desktop and phone prototypes: two product managers, a content designer and a UX designer.</p><p>We kept their words on pink notes, separate from our observations. Even the terms we used for a machine’s health were open to question.</p></div>
+        </div>
+        <div class="az-feedback"><figure class="az-quote"><blockquote>“It's not clear which section is the most important”</blockquote><figcaption>UX designer</figcaption></figure><figure class="az-quote"><blockquote>“I love the predictive forecast widget”</blockquote><figcaption>Product manager</figcaption></figure></div>
+        <section class="az-change az-change--desktop">
+    <div class="az-beat"><h3>A fixed place for each widget</h3><p>My first widgets could move and resize. When everything could move, reviewers thought something had gone wrong. Our note after the test was “Back to static”.</p></div>
+    <div class="az-compare"><figure>
+    <figcaption><b>Before</b>Drag handles and resize targets</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Before: Drag handles and resize targets" data-board="Before: Drag handles and resize targets" data-center="1368,1001">
+    <picture><source type="image/avif" srcset="../../assets/14b6655a17-Bj90TTtQ.avif"><img class="" src="../../assets/14b6655a17-DYpQ8CER.webp" width="1920" height="1080" style="max-width:960px" alt="Early lo-fi dashboard in grey: a cursor drags the Asset uptime widget's corner and blue drop zones show where it can grow." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 1920 1080" aria-hidden="true">
+      <rect x="1330" y="963" width="76" height="76" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  </figure><figure>
+    <figcaption><b>After</b>Fixed sizes and positions</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge After: Fixed sizes and positions" data-board="After: Fixed sizes and positions" data-center="925,735.5">
+    <picture><source type="image/avif" srcset="../../assets/c5d85b48d6-D1DN2qHs.avif"><img class="" src="../../assets/c5d85b48d6-BHPIu1OG.webp" width="1920" height="1080" style="max-width:960px" alt="The same dashboard on day 30: 21 resources (11 passed, 6 failed, 4 in progress), Copilot Analysis points to 2 disrupted zones and 6 failures, and widgets chart asset endpoints, daily asset uptime and dataflow temperatures." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 1920 1080" aria-hidden="true">
+      <rect x="614" y="515" width="622" height="441" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  </figure></div>
+  </section><section class="az-change az-change--desktop">
+    <div class="az-beat"><h3>Leave the chart in sight</h3><p>The pop-up covered the numbers a technician was asking about. Reviewers wanted a panel that could sit alongside the dashboard.</p></div>
+    <div class="az-compare"><figure>
+    <figcaption><b>Before</b>Copilot over the dashboard</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Before: Copilot over the dashboard" data-board="Before: Copilot over the dashboard" data-center="956.5,554">
+    <picture><source type="image/avif" srcset="../../assets/81bee65ab6-9lLfIyr4.avif"><img class="" src="../../assets/81bee65ab6-CY7tFri9.webp" width="1920" height="1080" style="max-width:960px" alt="Early design: Copilot opens as a modal over the dimmed dashboard, with a traffic chart, a system issue summary and a Run device diagnostic recommendation." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 1920 1080" aria-hidden="true">
+      <rect x="531" y="58" width="851" height="992" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  </figure><figure>
+    <figcaption><b>After</b>A side panel with tabs</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge After: A side panel with tabs" data-board="After: A side panel with tabs" data-center="1310,99">
+    <picture><source type="image/avif" srcset="../../assets/4f2ce0b3ad-CMFA_thV.avif"><img class="" src="../../assets/4f2ce0b3ad-DFE99CER.webp" width="1920" height="1080" style="max-width:960px" alt="A Dataflow tab in the Copilot panel shows the dataflow temperature chart and a root cause explanation: irregular temperature swings and slow response times suggest equipment strain." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 1920 1080" aria-hidden="true">
+      <rect x="1178" y="70" width="264" height="58" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  </figure></div>
+  </section>
+      </section>
+      <section class="az-loop az-loop--desktop" id="az-desktop-3" aria-labelledby="az-desktop-3-title">
+    <div class="az-beat"><h2 id="az-desktop-3-title">Does someone need to go out there?</h2><p>Mateo opens Asset Endpoints in a second Copilot tab. Copilot recommends an on-site inspection of the zone.</p></div>
+    <div class="az-frame" style="--ar:2560/1440" data-loop>
+      <video src="../../assets/desktop-3-D7Itcnwo.mp4" poster="../../assets/desktop-3-BBI7wRV-.webp" width="2560" height="1440" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls loading="lazy" aria-labelledby="az-desktop-3-title" aria-describedby="az-desktop-3-d"></video>
+      <button type="button" class="az-pp" aria-label="Play Does someone need to go out there?" data-title="Does someone need to go out there?"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <span id="az-desktop-3-d" hidden>A new Copilot tab opens Asset Endpoints, generates insights, and recommends an on-site zone inspection.</span>
+    </div>
+    <div class="az-reason">
+      <p>The tabs stay open across pages so Mateo can check the recommendation against the temperature chart before deciding how urgently to act.</p>
+      
+    </div>
+  </section><section class="az-loop az-loop--desktop" id="az-desktop-4" aria-labelledby="az-desktop-4-title">
+    <div class="az-beat"><h2 id="az-desktop-4-title">A maintenance request in Teams</h2><p>Mateo has Copilot draft a request for the on-site engineer and exports it to Teams, ready to send.</p></div>
+    <div class="az-frame" style="--ar:2560/1440" data-loop>
+      <video src="../../assets/desktop-4-CX6qC65v.mp4" poster="../../assets/desktop-4-DQc59zVm.webp" width="2560" height="1440" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls loading="lazy" aria-labelledby="az-desktop-4-title" aria-describedby="az-desktop-4-d"></video>
+      <button type="button" class="az-pp" aria-label="Play A maintenance request in Teams" data-title="A maintenance request in Teams"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <span id="az-desktop-4-d" hidden>Copilot drafts the maintenance request for the on-site engineer and exports it to Teams.</span>
+    </div>
+    <div class="az-reason">
+      <p>The UX designer liked Copilot’s recommended actions. That left a question in our test notes: could we open a chat with the right person and the diagnosis already written?</p>
+      
+    </div>
+  </section>
+      <section class="az-section" id="handoff">
+        <div class="az-study">
+          <div><h2>A widget for both days</h2><p>Across the dashboard and app, we handed over more than 40 Fluent 2 component variants to the Azure Cloud Experience team.</p></div>
+          <figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Dashboard widgets" data-board="Dashboard widgets">
+    <picture><source type="image/avif" srcset="../../assets/caecbb1997-CLKnObqI.avif"><img class="" src="../../assets/caecbb1997-C9zGLj6x.webp" width="1048" height="1410" style="max-width:524px" alt="Desktop widget components on a dark panel: resource metrics, Copilot analysis cards, the on-site zone inspection card, bar, donut and line charts, and the same widgets empty, with a zero total, a blank chart or an illustration of an empty folder." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption><b>Dashboard widgets</b>The same widgets on day 30 with readings and on day 0 before any arrive.</figcaption></figure>
+        </div>
+        <section class="az-end"><h3>What we’d test next</h3>
+          <ul><li>Show which sources Copilot used for an answer.</li><li>Let technicians regenerate an answer.</li><li>Tell someone on day 0 when the first readings will arrive.</li></ul>
+        </section>
+        <section class="az-end"><h3>The team</h3><div>
+          <p>Sahal Abdi, Madelyn Lee, Thomas Emnetu, Emily Hao, Elisha Jeon.</p>
+        </div></section>
+      </section>
+      <div class="az-exit"><nav class="cs-next" aria-label="Next project"><a href="../../work/global-search/"><small>Next project</small>Global search &amp; filter</a></nav><a href="#overview">Back to top <svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 13.5a.5.5 0 0 0 1 0V3.8l3.63 4.03a.5.5 0 0 0 .74-.66l-4.5-5a.5.5 0 0 0-.74 0l-4.5 5a.5.5 0 0 0 .74.66L7.5 3.8z"/></svg></a></div>
+    </div></div><dialog class="image-viewer" aria-labelledby="image-title">
+    <div class="viewer-bar"><strong id="image-title"></strong>
+      <button type="button" data-size>Actual size</button>
+      <form method="dialog"><button aria-label="Close image" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
+    </div>
+    <div class="viewer-art" role="region" aria-labelledby="image-title"></div>
+  </dialog></article></main><footer class="ft"><a href="mailto:thomasemnetu@icloud.com">Email</a>
+    <a href="https://www.linkedin.com/in/thomasemnetu" rel="noopener">LinkedIn</a>
+    <a href="../../thomas-emnetu-resume.pdf" download>Résumé</a>
+    <a href="https://x.com/Thomasemn">Twitter</a></footer>
+</body>
+</html>

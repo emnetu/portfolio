@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<title>Azure Device Registry Jobs — Thomas Emnetu</title>
+<meta name="description" content="Operators had to set up the same job in every IoT hub. We tested a way to schedule it once across a fleet and retry only the devices that needed it.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="expect" href="#vt" blocking="render">
+<script>(function(){var mq=matchMedia('(max-width: 760px)'),named=null,re=new RegExp('/work/([^/]+)/$');function clean(u){return String(u||'').replace(/[?#].*$/,'').replace(/index\.html$/,'')}function caseOf(u){var m=clean(u).match(re);return m?m[1]:null}function pair(o){var a=document.querySelector('.hd-name');if(!o||!a||mq.matches)return null;var here=clean(location.href),home=clean(a.href),slug=caseOf(o);if(here===home&&slug){var ls=document.querySelectorAll('.tile-a');for(var i=0;i<ls.length;i++)if(caseOf(ls[i].href)===slug){var t=ls[i].closest('.tile');return t?t.querySelector('.tile-frame'):null}return null}if(caseOf(here)&&clean(o)===home)return document.getElementById('vt');return null}function name(el){if(named)named.style.viewTransitionName='';named=el;if(el)el.style.viewTransitionName='vt-shot'}addEventListener('pageswap',function(e){if(e.viewTransition)name(pair(e.activation&&e.activation.entry&&e.activation.entry.url))});addEventListener('pagereveal',function(e){if(!e.viewTransition)return name(null);var n=window.navigation,f=n&&n.activation&&n.activation.from;name(pair(f&&f.url));e.viewTransition.finished.then(function(){name(null)},function(){name(null)})})})()</script>
+  <script type="module" crossorigin src="../../assets/adr-jobs-B8KztoZd.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/main-DGpockJF.js">
+  <link rel="stylesheet" crossorigin href="../../assets/main-bp3JKY-L.css">
+  <link rel="stylesheet" crossorigin href="../../assets/adr-jobs-dKKE9EgK.css">
+  <link rel="stylesheet" href="../../project.css">
+  <link rel="stylesheet" href="../../theme.css">
+  <script src="../../theme.js"></script>
+</head>
+<body id="top">
+<a class="az-skip" href="#content">Skip to content</a><header class="hd"><a class="hd-name" href="../../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#254be5" d="M0 6 13 0l13 6v14l-13 6L0 20z"/><path d="m4 9 5 3v3l-5 1m8 4 10-5" stroke="white" stroke-width="2.3" fill="none"/></svg>Thomas Emnetu</a><nav class="hd-nav" aria-label="Site"><a href="../../">Work</a><a href="../../about/">About</a><a href="../../writing/">Writing</a><button type="button" class="theme-toggle" aria-label="Dark mode" hidden></button></nav></header><span id="content" tabindex="-1"></span><main class="cs"><article class="study" data-project="adr-jobs">
+    <div class="reader reader--fit-opening"><nav class="chapters" data-chapters aria-label="On this page">
+    <button type="button" aria-expanded="false" aria-controls="chapter-list">On this page <span></span></button>
+    <div id="chapter-list"><a href="#overview">Overview</a><a href="#brief">The study</a><a href="#create">Planning</a><a href="#schedule">Scheduling</a><a href="#progress">Monitoring</a><a href="#recover">Recovery</a></div>
+  </nav>
+    <div class="reader-body"><div id="overview"><div id="vt"><div class="az-frame film" style="--ar:1920/1200;--mw:960px;--compact-ar:1200/1200;--compact-mw:600px" data-loop>
+    <template data-compact><video src="../../media/adr-jobs-compact.mp4" poster="../../media/adr-jobs-compact.webp"></video></template>
+    <video src="../../media/adr-jobs.mp4" poster="../../media/adr-jobs.webp" width="1920" height="1200" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls aria-label="The operator retries two selected devices. The prototype excludes the 67 that already updated. The operator clears both filters to see the two devices in progress, then follows the link back to the original run."></video>
+    <button type="button" class="az-pp" aria-label="Play Retry two selected devices" data-title="Retry two selected devices"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+  </div></div>
+    <header class="headline">
+    <h1>Azure Device Registry Jobs</h1>
+    <dl class="credit"><div><dt>My role</dt><dd>Design engineer</dd></div><div><dt>Company</dt><dd>Microsoft</dd></div><div><dt>Collaborators</dt><dd>3 engineers</dd><dd>2 PMs</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+    <p>Operators had to set up the same job in every IoT hub. We tested a way to schedule it once across a fleet and retry only the devices that needed it.</p>
+  </header>
+    <p class="film-caption">The operator retries two of the 93 failed devices. The new run skips the 67 that already updated. All four recordings show the prototype running with sample data.</p></div><section class="chapter" id="brief">
+    <div class="chapter-intro">
+      <h2>Why customers built their own tools</h2>
+      <div><p>Each IoT hub kept its own schedule and run history. Some customers built their own software just to see how one update was going across all their hubs. Could we give them that view in Azure Device Registry?</p><p>Eight people who managed devices in retail, manufacturing, healthcare and defense tried four tasks. Halfway through the study, we changed how operators could spot and retry failures, then put the revisions in front of the next participants.</p></div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </section><section class="chapter" id="create">
+    <div class="chapter-intro">
+      <h2>Which devices go first?</h2>
+      <div><p>Two sites can need the same update but have different maintenance windows. Some teams also need approval before they can move on to the next batch. For them, creating a job means planning the order of the rollout.</p><p>People struggled to find the right group. Once they chose one, they couldn’t tell whether the list showed every device. We labeled the sample and put the estimate of compatible devices on the review screen.</p></div>
+    </div>
+    
+    
+    
+    
+    
+    <div class="az-frame film" style="--ar:1920/1200;--mw:960px;--compact-ar:1200/1200;--compact-mw:600px" data-loop>
+    <template data-compact><video src="../../assets/jobs-create-compact-BvV_I5K3.mp4" poster="../../assets/jobs-create-compact-CoWok6Sw.webp"></video></template>
+    <video src="../../assets/jobs-create-WAuX1ASJ.mp4" poster="../../assets/jobs-create-BoKrXkuN.webp" width="1920" height="1200" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls aria-label="The operator selects Freezer Fleet Modules, checks the estimate of 1,088 compatible devices and creates Fleet update. The job status changes from Creating to Ready."></video>
+    <button type="button" class="az-pp" aria-label="Play Create a fleet update" data-title="Create a fleet update"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+  </div>
+    
+    <p class="film-caption">The list shows 10 of 3,200 freezer modules. Before the operator creates the job, the prototype estimates that 1,088 can receive the update.</p>
+    
+    
+    
+    
+    
+  </section><section class="chapter" id="schedule">
+    <div class="chapter-intro">
+      <h2>Did Save schedule the job?</h2>
+      <div><p>People looking for a future date missed Schedule inside Run. Even when they found it, Save left a question open. Had they saved a draft or committed to a start time?</p><p>The confirmation for Run now gave people confidence. We made the commitment explicit here too: the final button says Schedule. The option still sits under Run job, so it can still be hard to find.</p></div>
+    </div>
+    
+    
+    
+    
+    
+    <div class="az-frame film" style="--ar:1920/1200;--mw:960px;--compact-ar:1200/1200;--compact-mw:600px" data-loop>
+    <template data-compact><video src="../../assets/jobs-schedule-compact-BWxlHYUd.mp4" poster="../../assets/jobs-schedule-compact-ZPzNQKsn.webp"></video></template>
+    <video src="../../assets/jobs-schedule-Dy3QJwfW.mp4" poster="../../assets/jobs-schedule-DqCjWl07.webp" width="1920" height="1200" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls aria-label="The operator opens Run job, chooses Schedule for later and sets December 18 at 02:00 UTC. After selecting Schedule, the operator filters Runs to confirm the start time."></video>
+    <button type="button" class="az-pp" aria-label="Play Schedule the update" data-title="Schedule the update"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+  </div>
+    
+    <p class="film-caption">The operator selects Schedule, then checks the Runs list for December 18 at 02:00 UTC.</p>
+    
+    
+    
+    
+    
+  </section><section class="chapter" id="progress">
+    <div class="chapter-intro">
+      <h2>93 failures out of how many?</h2>
+      <div><p>Target analysis told people which devices qualified for an update. They were looking for a different answer: how far did the job get before things went wrong?</p><p>We put progress and failures side by side. Operators also wanted to know how fresh the counts were and when enough failures should trigger a response. The two prototypes use different sample runs.</p></div>
+    </div>
+    <div class="plates compare"><div class="plate-row" style="--image-columns:minmax(0,624fr) minmax(0,624fr);--image-width:1248px"><figure><figcaption><strong>Before</strong> Two percentages, no device counts.</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Two percentages, no device counts." data-board="Two percentages, no device counts." data-center="1821.5,1572">
+    <picture class="az-detail" style="aspect-ratio:1248/536;--scale:2.5641025641025643;--left:-37.5%;--top:-63.800000000000004%"><source type="image/avif" srcset="../../assets/jobs-runs-before-6ko7DyHK.avif"><img class="" src="../../assets/jobs-runs-before-Br0QqxNI.webp" width="3200" height="2000" style="max-width:1600px" alt="The original Runs table shows 94% success and 80% progress for a running job, without the device counts." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="1200 1276 1248 536" aria-hidden="true">
+      <rect x="1620" y="1530" width="403" height="84" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button></figure><figure><figcaption><strong>After</strong> 160 of 2,101 devices processed. Of those, 93 failed.</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge 160 of 2,101 devices processed. Of those, 93 failed." data-board="160 of 2,101 devices processed. Of those, 93 failed." data-center="2049.5,1599">
+    <picture class="az-detail" style="aspect-ratio:1248/536;--scale:2.5641025641025643;--left:-37.9375%;--top:-64.8%"><source type="image/avif" srcset="../../assets/jobs-runs-after-w3sAkvEm.avif"><img class="" src="../../assets/jobs-runs-after-BobFttMf.webp" width="3200" height="2000" style="max-width:1600px" alt="The revised table pairs an 8% progress bar with 160 of 2,101 devices processed and 93 failures in those 160 attempts." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="1214 1296 1248 536" aria-hidden="true">
+      <rect x="1720" y="1553" width="659" height="92" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button></figure></div></div>
+    
+    
+    
+    
+    <div class="az-frame film" style="--ar:1920/1200;--mw:960px;--compact-ar:1200/1200;--compact-mw:600px" data-loop>
+    <template data-compact><video src="../../assets/jobs-monitor-compact-Czh4yd1L.mp4" poster="../../assets/jobs-monitor-compact-bTOOOPCo.webp"></video></template>
+    <video src="../../assets/jobs-monitor-C5zqNTJY.mp4" poster="../../assets/jobs-monitor-DKr2AA_0.webp" width="1920" height="1200" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls aria-label="The operator sorts active runs by failure rate, opens the run with 93 failures in 160 attempts and filters to failed devices. One device went offline before the transfer finished."></video>
+    <button type="button" class="az-pp" aria-label="Play Find the failing run" data-title="Find the failing run"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+  </div>
+    
+    <p class="film-caption">Sorting by failure rate puts 93 failures in 160 attempts above 1,906 in 6,086. The operator opens a device and sees it went offline during the transfer.</p>
+    
+    
+    
+    
+    
+  </section><section class="chapter" id="recover">
+    <div class="chapter-intro">
+      <h2>What would a retry fix?</h2>
+      <div><p>Operators couldn’t tell if End job would stop the run or delete the job. Before trying again, they needed to know what failed and who could fix it.</p><p>Of the 93 devices that failed, 53 went offline. If the site team reconnects two, the operator can retry just those two. The new run links back to the original.</p></div>
+    </div>
+    <div class="plates compare"><div class="plate-row" style="--image-columns:minmax(0,600fr) minmax(0,600fr);--image-width:1200px"><figure><figcaption><strong>Before</strong> End the job and start another run.</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge End the job and start another run." data-board="End the job and start another run." data-center="585.5,325">
+    <picture class="az-detail" style="aspect-ratio:1200/408;--scale:2.6666666666666665;--left:0%;--top:-7.000000000000001%"><source type="image/avif" srcset="../../assets/jobs-retry-before-n7oGkt7F.avif"><img class="" src="../../assets/jobs-retry-before-D71J66a-.webp" width="3200" height="2000" style="max-width:1600px" alt="The original failure notice tells the operator to end the job and start a new run to retry failed devices." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 140 1200 408" aria-hidden="true">
+      <rect x="58" y="284" width="1055" height="82" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button></figure><figure><figcaption><strong>After</strong> Retry just the two selected devices.</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Retry just the two selected devices." data-board="Retry just the two selected devices." data-center="362,407.5">
+    <picture class="az-detail" style="aspect-ratio:1200/408;--scale:2.6666666666666665;--left:0%;--top:-7.000000000000001%"><source type="image/avif" srcset="../../assets/jobs-retry-after-VIs7zzK3.avif"><img class="" src="../../assets/jobs-retry-after-DAa41Nj2.webp" width="3200" height="2000" style="max-width:1600px" alt="Two offline devices are checked. Retry 2 selected appears beside End run and above the filtered device list." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 140 1200 408" aria-hidden="true">
+      <rect x="215" y="367" width="294" height="81" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button></figure></div></div>
+    
+    
+    <div class="job-scope" data-work>
+    <div class="retry-panel">
+      <fieldset aria-describedby="scope-guide">
+        <legend>Devices to retry</legend>
+        <label><input type="radio" name="retry-scope" value="93">All failed and unreached devices (93)</label>
+        <label><input type="radio" name="retry-scope" value="2" checked>Devices selected in the grid (2)</label>
+        <label><input type="radio" name="retry-scope" value="53">Devices that failed with connectivity (53)</label>
+      </fieldset>
+      <div class="retry-warning" role="status">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+          <path fill="#b34915" d="M8.2 3a2 2 0 0 1 3.6 0l6.4 12a2 2 0 0 1-1.8 3H3.6a2 2 0 0 1-1.8-3Z"/>
+          <path stroke="white" stroke-linecap="round" stroke-width="1.6" d="M10 7v4m0 3v.1"/>
+        </svg>
+        <span>These devices were offline. Retrying before they are back on the network will fail again.</span>
+        <span hidden>Some of these devices were offline or out of storage. Retrying before those causes are fixed will fail again.</span>
+      </div>
+      <dl>
+        <dt>Will be retried</dt><dd data-total>2</dd>
+        <dt>Already updated — excluded</dt><dd>67</dd>
+      </dl>
+    </div>
+    <figure class="retry-preview">
+      <figcaption id="scope-guide">Change the retry group. Each square represents one of the 160 devices the job has processed so far.</figcaption>
+      <div class="retry-grid" aria-hidden="true"><i class="selected"></i><i class="selected"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i><i class="updated"></i></div>
+      <output class="retry-key">
+        <span class="selected">2 to retry</span>
+        <span data-rest>91 other failures</span>
+        <span class="updated">67 updated</span>
+      </output>
+    </figure>
+  </div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </section></div>
+  </div><dialog class="image-viewer" aria-labelledby="image-title">
+    <div class="viewer-bar"><strong id="image-title"></strong>
+      <button type="button" data-size>Actual size</button>
+      <form method="dialog"><button aria-label="Close image" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
+    </div>
+    <div class="viewer-art" role="region" aria-labelledby="image-title"></div>
+  </dialog>
+    <nav class="cs-next" aria-label="Next project"><a href="../../work/azure-iot-mobile/"><small>Next project</small>Azure IoT mobile app</a></nav>
+    </article></main><footer class="ft"><a href="mailto:thomasemnetu@icloud.com">Email</a>
+    <a href="https://www.linkedin.com/in/thomasemnetu" rel="noopener">LinkedIn</a>
+    <a href="../../thomas-emnetu-resume.pdf" download>Résumé</a>
+    <a href="https://x.com/Thomasemn">Twitter</a></footer><script>(function(){var W=1920;function f(e){var w=e.clientWidth;if(w)e.style.setProperty('--s',String(w/W))}function g(s){var fr=s.querySelector('.sb-frame'),fw=parseFloat(s.style.getPropertyValue('--zw'));if(fr&&fw&&fr.clientWidth)s.style.setProperty('--sf',String(fr.clientWidth/fw))}var els=document.querySelectorAll('[data-stage]'),sbs=document.querySelectorAll('[data-focus]');els.forEach(f);sbs.forEach(g);if('ResizeObserver'in window){var ro=new ResizeObserver(function(es){es.forEach(function(x){var t=x.target;if(t.hasAttribute('data-stage'))f(t);else g(t.closest('[data-focus]'))})});els.forEach(function(e){ro.observe(e)});sbs.forEach(function(s){var fr=s.querySelector('.sb-frame');if(fr)ro.observe(fr)})}})()</script>
+</body>
+</html>

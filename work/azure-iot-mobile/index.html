@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<title>Azure IoT mobile app — Thomas Emnetu</title>
+<meta name="description" content="Mateo steps away to fix the freezer. While he’s gone, the fryer runs dry. We designed a phone app so a technician could check one machine while fixing another.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="expect" href="#vt" blocking="render">
+<script>(function(){var mq=matchMedia('(max-width: 760px)'),named=null,re=new RegExp('/work/([^/]+)/$');function clean(u){return String(u||'').replace(/[?#].*$/,'').replace(/index\.html$/,'')}function caseOf(u){var m=clean(u).match(re);return m?m[1]:null}function pair(o){var a=document.querySelector('.hd-name');if(!o||!a||mq.matches)return null;var here=clean(location.href),home=clean(a.href),slug=caseOf(o);if(here===home&&slug){var ls=document.querySelectorAll('.tile-a');for(var i=0;i<ls.length;i++)if(caseOf(ls[i].href)===slug){var t=ls[i].closest('.tile');return t?t.querySelector('.tile-frame'):null}return null}if(caseOf(here)&&clean(o)===home)return document.getElementById('vt');return null}function name(el){if(named)named.style.viewTransitionName='';named=el;if(el)el.style.viewTransitionName='vt-shot'}addEventListener('pageswap',function(e){if(e.viewTransition)name(pair(e.activation&&e.activation.entry&&e.activation.entry.url))});addEventListener('pagereveal',function(e){if(!e.viewTransition)return name(null);var n=window.navigation,f=n&&n.activation&&n.activation.from;name(pair(f&&f.url));e.viewTransition.finished.then(function(){name(null)},function(){name(null)})})})()</script>
+  <script type="module" crossorigin src="../../assets/main-DGpockJF.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/main-bp3JKY-L.css">
+  <link rel="stylesheet" href="../../project.css">
+  <link rel="stylesheet" href="../../theme.css">
+  <script src="../../theme.js"></script>
+</head>
+<body id="top">
+<a class="az-skip" href="#content">Skip to content</a><header class="hd"><a class="hd-name" href="../../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#254be5" d="M0 6 13 0l13 6v14l-13 6L0 20z"/><path d="m4 9 5 3v3l-5 1m8 4 10-5" stroke="white" stroke-width="2.3" fill="none"/></svg>Thomas Emnetu</a><nav class="hd-nav" aria-label="Site"><a href="../../">Work</a><a href="../../about/">About</a><a href="../../writing/">Writing</a><button type="button" class="theme-toggle" aria-label="Dark mode" hidden></button></nav></header><span id="content" tabindex="-1"></span><main class="cs"><article class="study az" data-project="azure-iot-mobile">
+    <div class="reader"><nav class="chapters" data-chapters aria-label="On this page">
+    <button type="button" aria-expanded="false" aria-controls="chapter-list">On this page <span></span></button>
+    <div id="chapter-list"><a href="#overview">Overview</a><a href="#shift">Away from the desk</a><a href="#design">Camera sketches</a><a href="#az-phone-2">Alerts by site</a><a href="#changes">Before and after</a><a href="#az-phone-3">The recording</a><a href="#az-phone-4">Ask on the floor</a><a href="#handoff">Handoff</a></div>
+  </nav>
+    <div class="reader-body">
+      <div id="overview"><div id="vt" class="az-loop--phone opening-loop"><div class="az-frame" style="--ar:804/1748" data-loop>
+      <video src="../../media/azure-iot-mobile.mp4" poster="../../media/azure-iot-mobile.webp" width="804" height="1748" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls loading="lazy" aria-labelledby="az-phone-1-title" aria-describedby="az-phone-1-d"></video>
+      <button type="button" class="az-pp" aria-label="Play Finding the fryer" data-title="Finding the fryer"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <span id="az-phone-1-d" hidden>From the home summary to one fryer: the disrupted assets, then the Fryer-XL page with its temperature, presets and throughput.</span>
+    </div></div>
+        <header class="headline">
+    <h1>Azure IoT mobile app</h1>
+    <dl class="credit"><div><dt>My role</dt><dd>Design lead</dd></div><div><dt>Company</dt><dd>Microsoft</dd></div><div><dt>Teammates</dt><dd>2 visual designers</dd><dd>2 interaction designers</dd></div><div><dt>Year</dt><dd>2025</dd></div></dl>
+    <p>Mateo steps away to fix the freezer. While he’s gone, the fryer runs dry. We designed a phone app so a technician could check one machine while fixing another.</p>
+  </header>
+        <section class="az-section" id="az-phone-1" aria-labelledby="az-phone-1-title">
+    <div class="az-beat"><h2 id="az-phone-1-title">Finding the fryer</h2><p>Mateo goes from the home summary to the disrupted machines, then checks the temperature, presets and throughput for Fryer-XL.</p></div>
+    
+    <div class="az-reason">
+      <p>In the content designer’s test we noted that Copilot took up too much space and Urg 1 was unclear. We shortened the summary to make room for the Operating, Pending and Disrupted counts.</p>
+      
+    </div>
+  </section>
+      </div>
+      <section class="az-section" id="shift">
+        <h2>Which alerts can wait?</h2><p>I led the five-person design team. Elisha Jeon led mobile summaries and remote monitoring. In our storyboard, we followed Mateo away from his station to see what he needed to carry with him.</p>
+        <section class="az-person" aria-labelledby="mateo">
+    <div class="az-profile">
+      <span class="az-date">Day 30</span>
+      <h3 id="mateo">Mateo, 38</h3>
+      <p>Lead Operations Technician for 8 years</p>
+      <p>Mateo is comfortable with the software. He still has to check logs by hand and sort through alerts with no priority. If he leaves his station, he can miss the next failure.</p>
+      <p>He needs early warnings, related alerts grouped by urgency and impact, and access to the dashboard and cameras on his phone.</p>
+    </div>
+    <ol class="az-panels"><li><figure><picture><source type="image/avif" srcset="../../assets/525807f3d6-Bt6P1IPj.avif"><img class="" src="../../assets/525807f3d6-c3dezIQM.webp" width="834" height="621" style="max-width:417px" alt="Hand-drawn storyboard panel: an annoyed Mateo at his laptop, with bursts reading IoT and raw data." loading="lazy" decoding="async"></picture><figcaption>Thirty days in, Mateo knows the system. It's still raw data spread across too many screens.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/2b35c221d7-DRdO9kkf.avif"><img class="" src="../../assets/2b35c221d7-sajF5v2v.webp" width="834" height="621" style="max-width:417px" alt="Hand-drawn panel: Mateo holds his head between monitors shouting help, oil and temp." loading="lazy" decoding="async"></picture><figcaption>Mid-shift the alerts pile up: fryer oil below 10%, a temperature swing in storage. Which one is urgent?</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/71e0bd42ee-BYjQPNJ2.avif"><img class="" src="../../assets/71e0bd42ee-BZZ4raJ2.webp" width="835" height="621" style="max-width:417px" alt="Hand-drawn panel: a puzzled Mateo reads a screen listing fryer, freezer and oven alerts." loading="lazy" decoding="async"></picture><figcaption>He checks logs and trends by hand. He wishes the dashboard would say how critical it is and what to do.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/d09d73e7a9-DZHY-Ag9.avif"><img class="" src="../../assets/d09d73e7a9-B90Yvf8c.webp" width="834" height="621" style="max-width:417px" alt="Hand-drawn panel: a coworker shouting 'We need your help!' pulls Mateo away from the alert screen." loading="lazy" decoding="async"></picture><figcaption>A freezer breaks down, so he leaves the fryer issue to deal with it.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/8fbba30dfc-7rOP5YWQ.avif"><img class="" src="../../assets/8fbba30dfc-xEvUCf4L.webp" width="834" height="621" style="max-width:417px" alt="Hand-drawn panel: three fryers on fire." loading="lazy" decoding="async"></picture><figcaption>The fryer runs out of oil and shuts down. Production slows.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/06ce191b0c-CUnrFrqj.avif"><img class="" src="../../assets/06ce191b0c-BPCHStTj.webp" width="834" height="621" style="max-width:417px" alt="Hand-drawn panel: Mateo at his laptop surrounded by bursts reading freezer, temp, fryer and fire." loading="lazy" decoding="async"></picture><figcaption>Now he's juggling the fryer and the freezer across dashboards, alerts and logs.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/64d1f85c7e-fpVm8hIO.avif"><img class="" src="../../assets/64d1f85c7e-CpOp7Ool.webp" width="835" height="621" style="max-width:417px" alt="Hand-drawn panel: Mateo between screens as his boss calls 'Come help us here!'" loading="lazy" decoding="async"></picture><figcaption>His supervisor calls him across the site. Away from his desk he can't see alerts or camera footage.</figcaption></figure></li><li><figure><picture><source type="image/avif" srcset="../../assets/525438e26b-Bf17yKCe.avif"><img class="" src="../../assets/525438e26b-6Ycf_ZLx.webp" width="834" height="621" style="max-width:417px" alt="Hand-drawn panel: a stressed Mateo surrounded by the words oil, temp, freezer, IoT and fire." loading="lazy" decoding="async"></picture><figcaption>What he needs: a dashboard that predicts failures, recommends next steps and works on his phone.</figcaption></figure></li></ol>
+  </section>
+      </section>
+      <section class="az-section" id="design">
+        <h2>A camera instead of another chart</h2>
+        <section class="az-study"><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Competitive audit" data-board="Competitive audit">
+    <picture><source type="image/avif" srcset="../../assets/dac9eb8bde-D9LqCz-j.avif"><img class="" src="../../assets/dac9eb8bde-DazQUaUP.webp" width="2400" height="1315" style="max-width:1200px" alt="Competitive audit board comparing onboarding, dashboards and AI features in Notion, AWS IoT, IBM Watson IoT and ClickUp, with a column of key insights." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+          <div><h3>Beyond a hub of links</h3><p>Our competitive audit covered Notion, AWS IoT, IBM Watson IoT and ClickUp. Chatbots were common, but we saw a gap in how phone apps showed data and used AI.</p><p>A hub can tell Lucia where to go. A dashboard needs to tell her what to do there. We wanted simple visual guidance at setup and recommendations on both screens.</p></div>
+        </section>
+        
+    <section class="az-study">
+      <button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge First phone sketches" data-board="First phone sketches">
+    <picture><source type="image/avif" srcset="../../assets/0f46186894-Dy43fM55.avif"><img class="" src="../../assets/0f46186894-Bc8d3iyW.webp" width="1600" height="1464" style="max-width:800px" alt="Whiteboard sketch of the first phone screens: a cluster home with widgets, a Copilot chat asking 'How can I help?', picking a widget to ask about, and a note: 'What would be useful? On-site inspection help, video/camera.'" loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+      <div><h3>Could we see the machine?</h3><p>On the whiteboard: “What would be useful? On-site inspection help → video/camera”</p>
+        <p>We gave the phone a smaller job than the dashboard. A technician could find the moment something changed, then decide whether to go back to the line.</p></div>
+    </section>
+      </section>
+      <section class="az-loop az-loop--phone" id="az-phone-2" aria-labelledby="az-phone-2-title">
+    <div class="az-beat"><h2 id="az-phone-2-title">Checking alerts by site</h2><p>Mateo switches from Redmond to Issaquah and opens the recording filters.</p></div>
+    <div class="az-frame" style="--ar:804/1748" data-loop>
+      <video src="../../assets/phone-2-Ud4u0qiO.mp4" poster="../../assets/phone-2-D1VTNzZj.webp" width="804" height="1748" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls loading="lazy" aria-labelledby="az-phone-2-title" aria-describedby="az-phone-2-d"></video>
+      <button type="button" class="az-pp" aria-label="Play Checking alerts by site" data-title="Checking alerts by site"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <span id="az-phone-2-d" hidden>Alerts by site: switching from Redmond to Issaquah, then opening the recording filters.</span>
+    </div>
+    <div class="az-reason">
+      <p>The filters said Critical, High, Medium and Low, but the home screen said Urg1 and Urg2. We replaced identical alert rows with severity tags under Today and Yesterday so color wasn’t the only cue.</p>
+      <figure class="az-quote"><blockquote>“I didn't know what it was at first ...”</blockquote><figcaption>Product manager, on Urg1</figcaption></figure>
+    </div>
+  </section>
+      <section class="az-section" id="changes">
+        <h2>Three changes after testing</h2>
+        <div class="az-study"><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Usability test" data-board="Usability test">
+    <picture><source type="image/avif" srcset="../../assets/3b8e92cbac-Cte9qy4K.avif"><img class="" src="../../assets/3b8e92cbac-BnpALqTQ.webp" width="2400" height="1257" style="max-width:1200px" alt="Usability testing board: research questions, the test script, and a row of colour-coded sticky notes for each of four participants, split into desktop and mobile." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+          <div><p>Between 28 April and 2 May 2025, four people at Microsoft tried the desktop and phone prototypes: two product managers, a content designer and a UX designer.</p><p>We kept their words on pink notes, separate from our observations. Even the terms we used for a machine’s health were open to question.</p></div>
+        </div>
+        <div class="az-feedback"><figure class="az-quote"><blockquote>“what does improved or average even mean??”</blockquote><figcaption>Product manager</figcaption></figure><figure class="az-quote"><blockquote>“'Failed' and 'Unhealthy' are very different”</blockquote><figcaption>Content designer</figcaption></figure></div>
+        <section class="az-change az-change--phone">
+    <div class="az-beat"><h3>Put machine status above recordings</h3><p>A product manager couldn’t tell what Improved and Average meant. We shortened the Copilot summary and moved the counts up, with new labels: Operating, Pending and Disrupted.</p></div>
+    <div class="az-compare"><figure>
+    <figcaption><b>Before</b>Timeline below Copilot</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Before: Timeline below Copilot" data-board="Before: Timeline below Copilot" data-center="402,1273">
+    <picture><source type="image/avif" srcset="../../assets/500743c00e-Pf5fkdM3.avif"><img class="" src="../../assets/500743c00e-F7OHbNEY.webp" width="804" height="2718" style="max-width:402px;aspect-ratio:804/1788;object-fit:cover;object-position:0 0%" alt="The phone home screen as tested: Critical Problems with a Copilot summary, a recording timeline with red bars, performance split into Improved, Average and Disrupted, and assets tagged Urg 1 and Urg 2." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 804 1788" aria-hidden="true">
+      <rect x="24" y="868" width="756" height="810" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  </figure><figure>
+    <figcaption><b>After</b>Recordings below status</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge After: Recordings below status" data-board="After: Recordings below status" data-center="401,1404">
+    <picture><source type="image/avif" srcset="../../assets/74cab6a6d2-BhPbYkHi.avif"><img class="" src="../../assets/74cab6a6d2-Cg6L8373.webp" width="804" height="1788" style="max-width:402px" alt="Phone home screen for the Donut Line Cluster: a Copilot summary of critical problems (machines disrupted, a firmware v2.3.1 error with legacy sensors) with Ask Copilot and View Footage buttons, a performance overview of 677 assets, and a timeline of disrupted asset recordings." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 804 1788" aria-hidden="true">
+      <rect x="40" y="1190" width="722" height="428" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  </figure></div>
+  </section><section class="az-change az-change--phone">
+    <div class="az-beat"><h3>Make the urgent rows stand out</h3><p>The first list gave every alert equal weight. Reviewers asked us to avoid relying on color alone, so we put the severity in words beside each alert.</p></div>
+    <div class="az-compare"><figure>
+    <figcaption><b>Before</b>Identical rows</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Before: Identical rows" data-board="Before: Identical rows" data-center="108,954">
+    <picture><source type="image/avif" srcset="../../assets/b5dae9fcff-BfVMX9WC.avif"><img class="" src="../../assets/b5dae9fcff-DhftWC4s.webp" width="804" height="2296" style="max-width:402px;aspect-ratio:804/1788;object-fit:cover;object-position:0 0%" alt="The alerts screen as tested: site filters above five camera restarts in the same row layout, each with the same blue dot and an Open camera link." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 804 1788" aria-hidden="true">
+      <rect x="54" y="572" width="108" height="764" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  </figure><figure>
+    <figcaption><b>After</b>Severity and day</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge After: Severity and day" data-board="After: Severity and day" data-center="105.5,610">
+    <picture><source type="image/avif" srcset="../../assets/47e4cc7ba1-DlmPNHUS.avif"><img class="" src="../../assets/47e4cc7ba1-CHBr9mFH.webp" width="804" height="1788" style="max-width:402px" alt="Alerts list with a search bar, site filters (Redmond, Issaquah, Lynnwood, Kent) and alerts tagged Critical or Low." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 804 1788" aria-hidden="true">
+      <rect x="53" y="586" width="105" height="48" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  </figure></div>
+  </section><section class="az-change az-change--phone">
+    <div class="az-beat"><h3>Point to the moment that matters</h3><p>A product manager wanted to know which timestamp needed attention. We also noted that every row repeated the Loop button. We marked events by severity and made the summary fold away.</p></div>
+    <div class="az-compare"><figure>
+    <figcaption><b>Before</b>Chapters with a Loop button</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Before: Chapters with a Loop button" data-board="Before: Chapters with a Loop button" data-center="581,1525">
+    <picture><source type="image/avif" srcset="../../assets/14adec32ab-D-qQuXtP.avif"><img class="" src="../../assets/14adec32ab-C7ZUq9f1.webp" width="804" height="2938" style="max-width:402px;aspect-ratio:804/1788;object-fit:cover;object-position:0 0%" alt="The recording screen as tested, titled Recording Review: a fryer line video, a Copilot summary, and a list of Copilot chapters, each with its own Loop button." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 804 1788" aria-hidden="true">
+      <rect x="400" y="1408" width="362" height="234" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  </figure><figure>
+    <figcaption><b>After</b>Events with times and severity</figcaption><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge After: Events with times and severity" data-board="After: Events with times and severity" data-center="522,1536">
+    <picture><source type="image/avif" srcset="../../assets/e3d51e02fd-Db-srBy4.avif"><img class="" src="../../assets/e3d51e02fd-MrLz6S4p.webp" width="804" height="2454" style="max-width:402px;aspect-ratio:804/1788;object-fit:cover;object-position:0 0%" alt="A camera recording of the fryer line tagged Critical, Temperature Drop, with a Copilot summary titled Concerning Temperature Drop and a list of 4 timestamped events." loading="lazy" decoding="async"></picture><svg class="focus-box" viewBox="0 0 804 1788" aria-hidden="true">
+      <rect x="322" y="1366" width="400" height="340" rx="7" vector-effect="non-scaling-stroke"/>
+    </svg><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button>
+  </figure></div>
+  </section>
+      </section>
+      <section class="az-loop az-loop--phone" id="az-phone-3" aria-labelledby="az-phone-3-title">
+    <div class="az-beat"><h2 id="az-phone-3-title">The recording at 5:05</h2><p>Mateo opens the fryer recordings, reads the Copilot summary and jumps to the 5:05 event before switching to the timeline.</p></div>
+    <div class="az-frame" style="--ar:804/1748" data-loop>
+      <video src="../../assets/phone-3-8jcq3BXq.mp4" poster="../../assets/phone-3-DABPOLJK.webp" width="804" height="1748" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls loading="lazy" aria-labelledby="az-phone-3-title" aria-describedby="az-phone-3-d"></video>
+      <button type="button" class="az-pp" aria-label="Play The recording at 5:05" data-title="The recording at 5:05"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <span id="az-phone-3-d" hidden>Camera recordings: one fryer's recordings, the Copilot summary, the 5:05 event, and the timeline view.</span>
+    </div>
+    <div class="az-reason">
+      <p>A whiteboard note about help with on-site inspections led us to camera footage. After testing, we replaced chapters with timestamps marked High or Critical.</p>
+      <figure class="az-quote"><blockquote>“'Chapters' means nothing to me. What is the significance?”</blockquote><figcaption>Product manager</figcaption></figure>
+    </div>
+  </section><section class="az-loop az-loop--phone" id="az-phone-4" aria-labelledby="az-phone-4-title">
+    <div class="az-beat"><h2 id="az-phone-4-title">Asking Copilot on the floor</h2><p>Mateo picks a suggested question and Copilot sums up which machines are disrupted.</p></div>
+    <div class="az-frame" style="--ar:786/1704" data-loop>
+      <video src="../../assets/phone-4-Cpr9WnWJ.mp4" poster="../../assets/phone-4-YZEPV2d9.webp" width="786" height="1704" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controls loading="lazy" aria-labelledby="az-phone-4-title" aria-describedby="az-phone-4-d"></video>
+      <button type="button" class="az-pp" aria-label="Play Asking Copilot on the floor" data-title="Asking Copilot on the floor"><svg class="az-ico az-ico-pause" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zm7 0C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2z"/></svg><svg class="az-ico az-ico-play" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.24 2.2A1.5 1.5 0 0 0 4 3.5v9a1.5 1.5 0 0 0 2.24 1.3l8-4.5a1.5 1.5 0 0 0 0-2.6z"/></svg></button>
+      <span id="az-phone-4-d" hidden>Asking Copilot on the phone: a suggested question gets a summary of the disrupted machines.</span>
+    </div>
+    <div class="az-reason">
+      <p>In our storyboard, Mateo lost sight of the alerts as soon as his supervisor called him across the site. Now he can still check on the machines.</p>
+      <figure class="az-quote"><blockquote>“I really love the recommended actions from copilot!”</blockquote><figcaption>UX designer</figcaption></figure>
+    </div>
+  </section>
+      <section class="az-section" id="handoff">
+        <div class="az-study">
+          <div><h2>A recording, down to the event</h2><p>Across the dashboard and app, we handed over more than 40 Fluent 2 component variants to the Azure Cloud Experience team.</p></div>
+          <figure><button class="az-enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge Recording components" data-board="Recording components">
+    <picture><source type="image/avif" srcset="../../assets/f1d9db15fd-BUH7TDoE.avif"><img class="" src="../../assets/f1d9db15fd-DoA-t-lJ.webp" width="902" height="1270" style="max-width:451px" alt="Component specs for the recordings pages: a disrupted asset recordings list and the events tab of a recording." loading="lazy" decoding="async"></picture><span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20"><path d="M15.5 4c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V5.7L5.7 15h4.8a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5v-6a.5.5 0 0 1 1 0v4.8L14.3 5H9.5a.5.5 0 0 1 0-1z"/></svg></span>
+  </button><figcaption><b>Recording components</b>The recording list and the events inside a recording, with states laid out for engineering.</figcaption></figure>
+        </div>
+        
+      </section>
+      <div class="az-exit"><nav class="cs-next" aria-label="Next project"><a href="../../work/azure-iot/"><small>Next project</small>Azure IoT dashboard</a></nav><a href="#overview">Back to top <svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 13.5a.5.5 0 0 0 1 0V3.8l3.63 4.03a.5.5 0 0 0 .74-.66l-4.5-5a.5.5 0 0 0-.74 0l-4.5 5a.5.5 0 0 0 .74.66L7.5 3.8z"/></svg></a></div>
+    </div></div><dialog class="image-viewer" aria-labelledby="image-title">
+    <div class="viewer-bar"><strong id="image-title"></strong>
+      <button type="button" data-size>Actual size</button>
+      <form method="dialog"><button aria-label="Close image" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
+    </div>
+    <div class="viewer-art" role="region" aria-labelledby="image-title"></div>
+  </dialog></article></main><footer class="ft"><a href="mailto:thomasemnetu@icloud.com">Email</a>
+    <a href="https://www.linkedin.com/in/thomasemnetu" rel="noopener">LinkedIn</a>
+    <a href="../../thomas-emnetu-resume.pdf" download>Résumé</a>
+    <a href="https://x.com/Thomasemn">Twitter</a></footer>
+</body>
+</html>

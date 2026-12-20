@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
   <meta name="description" content="Product design and prototypes by Thomas Emnetu, a product designer at Microsoft in Seattle.">
   <title>Thomas Emnetu | Product designer</title>
   <link rel="icon" href="data:,">
@@ -14,7 +13,7 @@
   <link rel="stylesheet" href="./activity-mono.css">
   <link rel="stylesheet" href="./theme.css">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./samples.css">
+  <script defer src="./previews.js"></script>
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 </head>
 <body class="folio" id="top">
@@ -98,13 +97,18 @@
     </aside>
     <main id="work" tabindex="-1" aria-label="Work">
       <ul class="collection" aria-label="Design projects">
-        <li class="private-01">
-    <a class="project" href="./work/private-01/" aria-labelledby="private-01-name">
-      <span class="scene" data-work><span class="dossier" data-frame="launch" aria-hidden="true">
-        <span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 1 5 5v2.01c1.68.13 3 1.53 3 3.24v7.5c0 1.8-1.46 3.25-3.25 3.25h-9.5A3.25 3.25 0 0 1 4 18.75v-7.5a3.25 3.25 0 0 1 3-3.24V6a5 5 0 0 1 5-5M7.25 9.5c-.97 0-1.75.78-1.75 1.75v7.5c0 .97.78 1.75 1.75 1.75h9.5c.97 0 1.75-.78 1.75-1.75v-7.5c0-.97-.78-1.75-1.75-1.75zM12 13.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 2.5A3.5 3.5 0 0 0 8.5 6v2h7V6A3.5 3.5 0 0 0 12 2.5"/></svg>01</span>
+        <li class="autopilots">
+    <a class="project" href="./work/autopilots/" aria-labelledby="autopilots-name">
+      <span class="scene" data-work><span class="desktop-window" data-frame="launch" style="--mw:816px">
+        <template data-themes>
+          <video data-cut="light" src="./media/autopilots.mp4" poster="./art/autopilots.webp"></video>
+          <video data-cut="dark" src="./media/autopilots-dark.mp4" poster="./art/autopilots-dark.webp"></video>
+        </template>
+        <video data-tile-loop="Autopilots" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback 
+          width="1632" height="1020" aria-label="In the Autopilots chat, the Chief of Staff asks Priya for the beta numbers and Lyra for a launch post, then reads the draft."></video>
       </span></span>
       <span class="caption">
-        <span class="title" id="private-01-name">Private project 01</span>
+        <span class="title" id="autopilots-name">Autopilots</span>
         
         <span class="credit"><span>Design engineering</span></span>
       </span>
@@ -112,9 +116,9 @@
   </li>
 <li class="microsoft">
     <a class="project" href="./work/microsoft/" aria-labelledby="microsoft-name">
-      <span class="scene" data-work><picture class="desktop-window" data-frame="pipeline" style="--mw:960px">
+      <span class="scene" data-work><picture class="desktop-window" data-frame="editor" style="--mw:818px">
         
-        <img src="./art/microsoft.webp" width="1920" height="1078" alt="The 'New dataflow' builder with a Copilot Summary button in its toolbar and the Copilot side panel open: Copilot for Azure's welcome and four general suggestions (Design, Operate, Optimize, Troubleshoot) above an 'I want to…' box.">
+        <img src="./art/microsoft.webp" width="1636" height="922" alt="The conveyor dataflow, the validated belt speed calculation and Copilot’s chosen conversion, side by side.">
       </picture></span>
       <span class="caption">
         <span class="title" id="microsoft-name">Copilot for dataflows</span>
@@ -136,58 +140,52 @@
       </span>
     </a>
   </li>
-<li class="private-02">
-    <a class="project" href="./work/private-02/" aria-labelledby="private-02-name">
-      <span class="scene" data-work><span class="dossier" data-frame="retry" aria-hidden="true">
-        <span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 1 5 5v2.01c1.68.13 3 1.53 3 3.24v7.5c0 1.8-1.46 3.25-3.25 3.25h-9.5A3.25 3.25 0 0 1 4 18.75v-7.5a3.25 3.25 0 0 1 3-3.24V6a5 5 0 0 1 5-5M7.25 9.5c-.97 0-1.75.78-1.75 1.75v7.5c0 .97.78 1.75 1.75 1.75h9.5c.97 0 1.75-.78 1.75-1.75v-7.5c0-.97-.78-1.75-1.75-1.75zM12 13.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 2.5A3.5 3.5 0 0 0 8.5 6v2h7V6A3.5 3.5 0 0 0 12 2.5"/></svg>02</span>
-      </span></span>
+<li class="adr-jobs">
+    <a class="project" href="./work/adr-jobs/" aria-labelledby="adr-jobs-name">
+      <span class="scene" data-work><picture class="desktop-window" data-frame="retry" style="--mw:1600px">
+        
+        <img src="./art/adr-jobs.webp" width="3200" height="2000" alt="Two offline devices are checked. Retry 2 selected appears beside End run and above the filtered device list." loading="lazy">
+      </picture></span>
       <span class="caption">
-        <span class="title" id="private-02-name">Private project 02</span>
+        <span class="title" id="adr-jobs-name">Azure Device Registry Jobs</span>
         
         <span class="credit"><span>Design engineering</span></span>
       </span>
     </a>
   </li>
-<li class="iot-mobile">
-    <a class="project" href="./work/iot-mobile/" aria-labelledby="iot-mobile-name">
-      <span class="scene" data-work><span data-frame="mobile" aria-hidden="true"><span class="handset"><b>Equipment alerts</b><span class="alert-title"><span>High</span><b>Oven 02</b>Temperature above range</span><span class="alert-title"><span>Medium</span><b>Mixer 04</b>Speed below target</span><span class="alert-title"><span>Low</span><b>Conveyor 01</b>Inspection due</span></span></span></span>
+<li class="azure-iot-mobile">
+    <a class="project" href="./work/azure-iot-mobile/" aria-labelledby="azure-iot-mobile-name">
+      <span class="scene" data-work><video data-tile-loop muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
+        src="./media/azure-iot-mobile.mp4" poster="./media/azure-iot-mobile.webp" width="804" height="1748"
+        aria-label="A technician opens the performance overview and checks a fryer on a phone."></video></span>
       <span class="caption">
-        <span class="title" id="iot-mobile-name">Azure IoT mobile app</span>
+        <span class="title" id="azure-iot-mobile-name">Azure IoT mobile app</span>
         
         <span class="credit"><span>Product design</span></span>
       </span>
     </a>
   </li>
-<li class="iot-dashboard">
-    <a class="project" href="./work/iot-dashboard/" aria-labelledby="iot-dashboard-name">
-      <span class="scene" data-work><span data-frame="insights" aria-hidden="true"><span class="thermometer">
-    <b>Temperature</b>
-    <span class="ovens" role="group" aria-label="Equipment"><span>Oven 01</span><span>Oven 02</span></span>
-    <span class="plot">
-    <strong>196 °C</strong>
-    <svg viewBox="0 0 480 160" role="img" aria-label="Temperature between 172 and 196 degrees Celsius over two hours">
-      <path d="M0 0H480M0 40H480M0 80H480M0 120H480M0 160H480" fill="none" stroke="currentColor" opacity=".16"/>
-      <polygon points="0,160 0,112 40,96 80,100 120,84 160,96 200,88 240,92 280,80 320,72 360,52 400,64 440,36 480,16 480,160" fill="var(--chart)" opacity=".12"/>
-      <polyline points="0,112 40,96 80,100 120,84 160,96 200,88 240,92 280,80 320,72 360,52 400,64 440,36 480,16" fill="none" stroke="var(--chart)" stroke-width="3" stroke-linejoin="round"/>
-    </svg>
-    <span class="times"><span>08:00</span><span>09:00</span><span>10:00</span></span>
-  </span>
-  </span></span></span>
+<li class="azure-iot">
+    <a class="project" href="./work/azure-iot/" aria-labelledby="azure-iot-name">
+      <span class="scene" data-work><picture class="desktop-window" data-frame="insights" style="--mw:960px">
+        
+        <img src="./art/azure-iot.webp" width="1920" height="1080" alt="A Dataflow tab in the Copilot panel shows the dataflow temperature chart and a root cause explanation: irregular temperature swings and slow response times suggest equipment strain." loading="lazy">
+      </picture></span>
       <span class="caption">
-        <span class="title" id="iot-dashboard-name">Azure IoT dashboard</span>
+        <span class="title" id="azure-iot-name">Azure IoT dashboard</span>
         
         <span class="credit"><span>Product design</span></span>
       </span>
     </a>
   </li>
-<li class="search">
-    <a class="project" href="./work/search/" aria-labelledby="search-name">
-      <span class="scene" data-work><span class="search-example" data-frame="menu" aria-hidden="true">
-        <span><svg class="" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path d="M13.73 14.44a6.5 6.5 0 1 1 .7-.7l3.42 3.4a.5.5 0 0 1-.63.77l-.07-.06zm-.71-.71A5.5 5.5 0 0 0 15 9.5a5.5 5.5 0 1 0-1.98 4.23"/></svg>Fryer</span>
-        <b>Assets</b>Fryer-West<b>Tags</b>Oil Temp<b>Events</b>Overheating
-      </span></span>
+<li class="global-search">
+    <a class="project" href="./work/global-search/" aria-labelledby="global-search-name">
+      <span class="scene" data-work><picture class="desktop-window" data-frame="menu" style="--mw:960px">
+        
+        <img src="./art/global-search.webp" width="1920" height="1080" alt="Typing 'Fryer' into global search: suggestions grouped into Assets, Instances, Tags and Events, each group with 'See more'." loading="lazy">
+      </picture></span>
       <span class="caption">
-        <span class="title" id="search-name">Global search &amp; filter</span>
+        <span class="title" id="global-search-name">Global search &amp; filter</span>
         
         <span class="credit"><span>Interaction design</span></span>
       </span>
@@ -200,7 +198,7 @@
   <footer class="bottom">
     <div class="links"><a href="mailto:thomasemnetu@icloud.com">Email</a>
     <a href="https://www.linkedin.com/in/thomasemnetu" rel="noopener">LinkedIn</a>
-    
+    <a href="./thomas-emnetu-resume.pdf" download>Résumé</a>
     <a href="https://x.com/Thomasemn">Twitter</a></div>
     
   </footer>
