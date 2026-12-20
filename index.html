@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="./activity-mono.css">
   <link rel="stylesheet" href="./theme.css">
   <script src="./theme.js"></script>
-  <script defer src="./previews.js"></script>
+  <script defer src="./previews.js?v=bff1e7a5156e"></script>
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 </head>
 <body class="folio" id="top">
@@ -98,98 +98,108 @@
     <main id="work" tabindex="-1" aria-label="Work">
       <ul class="collection" aria-label="Design projects">
         <li class="autopilots">
-    <a class="project" href="./work/autopilots/" aria-labelledby="autopilots-name">
+    <div class="project">
       <span class="scene" data-work><span class="desktop-window" data-frame="launch" style="--mw:816px">
         <template data-themes>
           <video data-cut="light" src="./media/autopilots.mp4" poster="./art/autopilots.webp"></video>
           <video data-cut="dark" src="./media/autopilots-dark.mp4" poster="./art/autopilots-dark.webp"></video>
         </template>
-        <video data-tile-loop="Autopilots" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback 
-          width="1632" height="1020" aria-label="In the Autopilots chat, the Chief of Staff asks Priya for the beta numbers and Lyra for a launch post, then reads the draft."></video>
+        <video data-tile-loop="Autopilots" autoplay muted loop playsinline controls loading="lazy" disablepictureinpicture disableremoteplayback poster="./art/autopilots.webp"
+          width="1632" height="1020" aria-label="In the Autopilots chat, the Chief of Staff asks Priya for the beta numbers and Lyra for a launch post, then reads the draft.">
+          <script>
+            if (document.documentElement.dataset.theme === 'dark') {
+              const cover = document.currentScript.parentElement;
+              const dark = cover.previousElementSibling.content.querySelector('[data-cut="dark"]');
+              cover.poster = dark.poster;
+              cover.src = dark.src;
+            }
+          </script>
+          <source src="./media/autopilots.mp4">
+        </video>
       </span></span>
-      <span class="caption">
+      <a class="caption" href="./work/autopilots/" aria-labelledby="autopilots-name">
         <span class="title" id="autopilots-name">Autopilots</span>
         
         <span class="credit"><span>Design engineering</span></span>
-      </span>
-    </a>
+      </a>
+    </div>
   </li>
 <li class="microsoft">
-    <a class="project" href="./work/microsoft/" aria-labelledby="microsoft-name">
+    <div class="project">
       <span class="scene" data-work><picture class="desktop-window" data-frame="editor" style="--mw:818px">
         
         <img src="./art/microsoft.webp" width="1636" height="922" alt="The conveyor dataflow, the validated belt speed calculation and Copilot’s chosen conversion, side by side.">
       </picture></span>
-      <span class="caption">
+      <a class="caption" href="./work/microsoft/" aria-labelledby="microsoft-name">
         <span class="title" id="microsoft-name">Copilot for dataflows</span>
         
         <span class="credit"><span>Product design</span></span>
-      </span>
-    </a>
+      </a>
+    </div>
   </li>
 <li class="oracle">
-    <a class="project" href="./work/oracle/" aria-labelledby="oracle-name">
+    <div class="project">
       <span class="scene" data-work><picture class="desktop-window" data-frame="guide" style="--mw:960px">
         
         <img src="./art/oracle.webp" width="1920" height="1160" alt="Interactive guideline hero for 'Select Single' on a deep teal background with cursive coach marks." loading="lazy">
       </picture></span>
-      <span class="caption">
+      <a class="caption" href="./work/oracle/" aria-labelledby="oracle-name">
         <span class="title" id="oracle-name">Redwood guidelines</span>
         
         <span class="credit"><span>Design systems</span></span>
-      </span>
-    </a>
+      </a>
+    </div>
   </li>
 <li class="adr-jobs">
-    <a class="project" href="./work/adr-jobs/" aria-labelledby="adr-jobs-name">
+    <div class="project">
       <span class="scene" data-work><picture class="desktop-window" data-frame="retry" style="--mw:1600px">
         
         <img src="./art/adr-jobs.webp" width="3200" height="2000" alt="Two offline devices are checked. Retry 2 selected appears beside End run and above the filtered device list." loading="lazy">
       </picture></span>
-      <span class="caption">
+      <a class="caption" href="./work/adr-jobs/" aria-labelledby="adr-jobs-name">
         <span class="title" id="adr-jobs-name">Azure Device Registry Jobs</span>
         
         <span class="credit"><span>Design engineering</span></span>
-      </span>
-    </a>
+      </a>
+    </div>
   </li>
 <li class="azure-iot-mobile">
-    <a class="project" href="./work/azure-iot-mobile/" aria-labelledby="azure-iot-mobile-name">
-      <span class="scene" data-work><video data-tile-loop muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
+    <div class="project">
+      <span class="scene" data-work><video data-tile-loop autoplay muted loop playsinline controls loading="lazy" disablepictureinpicture disableremoteplayback
         src="./media/azure-iot-mobile.mp4" poster="./media/azure-iot-mobile.webp" width="804" height="1748"
         aria-label="A technician opens the performance overview and checks a fryer on a phone."></video></span>
-      <span class="caption">
+      <a class="caption" href="./work/azure-iot-mobile/" aria-labelledby="azure-iot-mobile-name">
         <span class="title" id="azure-iot-mobile-name">Azure IoT mobile app</span>
         
         <span class="credit"><span>Product design</span></span>
-      </span>
-    </a>
+      </a>
+    </div>
   </li>
 <li class="azure-iot">
-    <a class="project" href="./work/azure-iot/" aria-labelledby="azure-iot-name">
+    <div class="project">
       <span class="scene" data-work><picture class="desktop-window" data-frame="insights" style="--mw:960px">
         
         <img src="./art/azure-iot.webp" width="1920" height="1080" alt="A Dataflow tab in the Copilot panel shows the dataflow temperature chart and a root cause explanation: irregular temperature swings and slow response times suggest equipment strain." loading="lazy">
       </picture></span>
-      <span class="caption">
+      <a class="caption" href="./work/azure-iot/" aria-labelledby="azure-iot-name">
         <span class="title" id="azure-iot-name">Azure IoT dashboard</span>
         
         <span class="credit"><span>Product design</span></span>
-      </span>
-    </a>
+      </a>
+    </div>
   </li>
 <li class="global-search">
-    <a class="project" href="./work/global-search/" aria-labelledby="global-search-name">
+    <div class="project">
       <span class="scene" data-work><picture class="desktop-window" data-frame="menu" style="--mw:960px">
         
         <img src="./art/global-search.webp" width="1920" height="1080" alt="Typing 'Fryer' into global search: suggestions grouped into Assets, Instances, Tags and Events, each group with 'See more'." loading="lazy">
       </picture></span>
-      <span class="caption">
+      <a class="caption" href="./work/global-search/" aria-labelledby="global-search-name">
         <span class="title" id="global-search-name">Global search &amp; filter</span>
         
         <span class="credit"><span>Interaction design</span></span>
-      </span>
-    </a>
+      </a>
+    </div>
   </li>
       </ul>
       
@@ -201,6 +211,24 @@
     <a href="./thomas-emnetu-resume.pdf" download>Résumé</a>
     <a href="https://x.com/Thomasemn">Twitter</a></div>
     
-  </footer>
+  </footer><script>{
+  const pending = new IntersectionObserver((entries, observer) => {
+    for (const { target: video, isIntersecting } of entries) {
+      if (video.controls && !isIntersecting) continue;
+      observer.unobserve(video);
+      if (!video.controls || video.played.length) continue;
+      video.autoplay = true;
+      video.preload = 'auto';
+    }
+  });
+  for (const video of document.querySelectorAll('[data-loop] video, [data-tile-loop]')) {
+    if (!video.autoplay) pending.observe(video);
+    video.addEventListener('pause', () => {
+      if (!video.controls || video.ended || document.hidden) return;
+      const { top, bottom } = video.getBoundingClientRect();
+      if (top < innerHeight && bottom > 0) video.autoplay = false;
+    });
+  }
+}</script>
 </body>
 </html>
