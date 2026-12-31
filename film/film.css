@@ -1,0 +1,143 @@
+/* The opening film. It has no player: the stage is the page's own paper, fixed behind the site,
+   and the site scrolls up over it. film.js draws the stage from one number, the scroll position. */
+:root { --film-h: 100vh; --film-h: 100svh; --film-peek: 60px; --film-give: 60svh; }
+@media (width <= 760px) { :root { --film-peek: 56px; } }
+@media (max-aspect-ratio: 9/10) and (pointer: coarse) { :root { --film-give: 75svh; } }
+.film {
+  --film-paper: #fffefa;
+  --film-ink: #20211e;
+  --film-blue: #1943b9;
+  position: relative;
+  height: var(--film-h);
+}
+/* On a phone the toolbar folds away as you scroll. The tall unit keeps the site from peeking in under it. */
+@media (max-aspect-ratio: 9/10) and (pointer: coarse) { :root { --film-h: 100lvh; } }
+html { overflow-anchor: none; }
+/* Arriving past the film: no opening in the layout until the page is ready to be placed (see film.js). */
+html.film-past .film, html.film-past .run::after { height: 0; }
+html.film-past .film-stage { visibility: hidden; }
+
+.film-stage {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--film-h);
+  overflow: hidden;
+  background: var(--film-paper);
+  color: var(--film-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.film-view, .film-view > *, .film-card > * { position: absolute; left: 0; top: 0; }
+.film-view { width: 100%; height: 100%; transform-origin: var(--pad) 0; overflow: hidden; background: var(--film-paper); }
+.film-view video { display: block; max-width: none; opacity: 0; }
+.film-view.live video, .film-view:is(.live, .first) .film-edge { opacity: 1; }
+.film-first { visibility: hidden; }
+.film-first img { display: block; width: 100%; height: 100%; }
+.film-view:is(.first, .under) .film-first { visibility: visible; }
+.film-edge, .film-grain { width: 100%; height: 100%; }
+.film-edge { opacity: 0; }
+.film-grain { opacity: 0; background: url(./grain.webp); mix-blend-mode: soft-light; }
+.film-view:is(.live, .first) .film-grain { opacity: .62; }
+.film-view [hidden] { display: none; }
+
+/* The film's first and last frames, set in the site's own type at the film's own measurements. */
+.film-card { width: 0; height: 0; transform-origin: 0 0; white-space: nowrap; font-family: var(--sans); letter-spacing: normal; }
+.film-card > * { visibility: hidden; }
+.film-view.start .film-caret, .film-view.end .film-line, .film-view.end .film-role { visibility: visible; }
+.film-caret { background: var(--film-blue); }
+.film-view.start .film-caret { animation: film-blink 1.0667s steps(1) infinite; }
+@keyframes film-blink { 53% { opacity: 0; } }
+.film-line { font: 500 128px/124px var(--sans); letter-spacing: -.045em; transform-origin: 0 0; }
+.film-line + .film-line { color: var(--film-blue); }
+.folio .film-line a { color: inherit; display: block; }
+.film-line a::after { content: ""; position: absolute; left: 0; right: 0; top: 113px; height: 6px; background: currentColor; }
+.film-role { font: 500 28px/36px "Grid Mono", monospace; letter-spacing: .02em; text-transform: uppercase; transform-origin: 0 0; }
+
+/* The named cursor. It leaves the last frame and lands in the header as the site's name. */
+.film-name { position: fixed; inset: 0 auto auto 0; z-index: 6; pointer-events: none; visibility: hidden; white-space: nowrap; }
+.film-name.on { visibility: visible; }
+.film-name > * { position: absolute; left: 0; top: 0; }
+.film-name i { background: var(--film-blue); }
+.film-name b { font-family: var(--title); line-height: 1; }
+.film-name svg { overflow: visible; width: 1px; height: 1px; }
+.film-name polygon { stroke-linejoin: round; }
+.film-landing .mast .name { opacity: 0; }
+.folio .mast .name { position: relative; width: fit-content; }
+.name-caret { position: absolute; left: calc(100% + 2px); top: 8px; width: 1.5px; height: 1.04em; background: var(--note); opacity: 0; }
+.name-caret.on { animation: name-caret 3.2s steps(1); }
+@keyframes name-caret { 0%, 33.3%, 66.6% { opacity: 1; } 17.6%, 51%, 84.3%, 100% { opacity: 0; } }
+
+/* Controls: site-size type on a scrap of paper. On paper the scrap disappears and only the words show. */
+.film-bar {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: calc(var(--pad) - 10px);
+  display: flex;
+  font: 450 13px/32px var(--sans);
+  letter-spacing: -.012em;
+}
+.film-bar button, .folio .film-bar a {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--film-ink);
+  background: rgb(255 254 250 / .92);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  position: relative;
+  transition: opacity .4s, color .15s;
+}
+.film-bar :is(button, a)::before { content: ""; position: absolute; inset: -6px 0; }
+.film-bar svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.film-bar :focus-visible { outline: 2px solid var(--film-blue); outline-offset: 2px; }
+@media (hover: hover) { .folio .film-bar :is(button, a):hover { color: var(--film-blue); } }
+.film-bar [hidden] { display: none; }
+.film-sound[data-on="false"] .waves, .film-sound[data-on="true"] .off { display: none; }
+.film-sound span { transition: opacity .3s; }
+/* The first second belongs to the picture. */
+.film-bar .quiet { animation: film-late .5s 1.15s backwards; }
+@keyframes film-late { from { opacity: 0; } }
+.idle .film-bar .quiet { opacity: 0; pointer-events: none; }
+.idle .film-bar .quiet:focus-visible { opacity: 1; }
+
+/* The offer of sound rides with the film's cursor, dressed as the name tag at the end of the film. */
+.offer { cursor: pointer; }
+.film-tag { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; }
+.film-tag b {
+  display: block;
+  padding: 0 11px;
+  border-radius: 14px;
+  font: 600 14px/27px var(--sans);
+  letter-spacing: .005em;
+  background: var(--film-blue);
+  color: var(--film-paper);
+  opacity: 0;
+  transform: scale(.6);
+  transform-origin: 0 0;
+  transition: opacity .16s, transform .3s cubic-bezier(.2, 0, 0, 1);
+}
+.film-tag.on b { opacity: 1; transform: none; }
+.film-measure { position: absolute; visibility: hidden; pointer-events: none; width: var(--film-peek); height: var(--film-give); }
+
+/* Skipping the film moves the reading position here. The whole page needs no ring around it. */
+#work:focus-visible { outline: none; }
+
+/* The site itself: the same page as before, on a sheet that rises over the stage. It comes up by its header and
+   sticks there for a while (the give) before it rises the rest of the way. The browser does the sticking, not a script. */
+.site { position: sticky; top: calc(var(--film-h) - var(--film-peek)); z-index: 1; background: var(--paper); min-height: 100vh; }
+.run::after { content: ""; display: block; height: var(--film-give); }
+.film-pull { position: absolute; z-index: 6; left: 0; right: 0; top: 0; height: 2px; background: var(--note); transform: scaleX(0); transform-origin: 0 0; }
+
+/* A visitor who asked for less motion gets the last frame, standing still, and a Play button. */
+@media (prefers-reduced-motion: reduce) {
+  .film-stage { position: absolute; }
+  .film-view.start .film-caret, .name-caret.on { animation: none; }
+  .site { position: relative; top: auto; }
+  .run::after { height: 0; }
+}

@@ -12,12 +12,43 @@
   <link rel="stylesheet" href="./story.css">
   <link rel="stylesheet" href="./activity-mono.css">
   <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./film/film.css">
+  <link rel="expect" href="#site-end" blocking="render">
+  <noscript><style>.film { display: none; }</style></noscript>
   <script src="./theme.js"></script>
   <script defer src="./previews.js?v=402ebf901192"></script>
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 </head>
 <body class="folio" id="top">
   <a class="skip" href="#work">Skip to work</a>
+  <section class="film" aria-label="The work in 90 seconds">
+    <div class="film-stage">
+      <div class="film-view">
+        <canvas class="film-edge" aria-hidden="true"></canvas>
+        <div class="film-grain"></div>
+        <picture class="film-first"><source media="(max-aspect-ratio: 9/10)" srcset="./film/tall.webp"><img src="./film/wide.webp" alt="" fetchpriority="high"></picture>
+        <video muted playsinline preload="none" disablepictureinpicture disableremoteplayback
+          aria-label="A cursor types a question that starts with What if, then opens the project that answers it, six times over: Redwood guidelines, global search, Copilot for dataflows, the Azure IoT dashboard and mobile app, device jobs and Autopilots."></video>
+        <div class="film-card">
+          <span class="film-caret"></span>
+          <p class="film-line">What if?</p>
+          <p class="film-line"><a href="#work" aria-label="emnetu.dev, go to the work">emnetu.dev</a></p>
+          <p class="film-role">Design engineer</p>
+        </div>
+      </div>
+      <div class="film-bar">
+        <a class="film-skip quiet" href="#work">Skip to work</a>
+        <button type="button" class="film-toggle quiet"><svg viewBox="0 0 16 16" aria-hidden="true"><path/></svg><span hidden></span></button>
+        <button type="button" class="film-sound" data-on="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6.2v3.6h2.4L7.6 12.6V3.4L4.4 6.2Z"/><path class="waves" d="M10 6a2.8 2.8 0 0 1 0 4M12 4a5.6 5.6 0 0 1 0 8"/><path class="off" d="m10.5 6.3 3.4 3.4m0-3.4-3.4 3.4"/></svg><span>Turn sound on</span></button>
+      </div>
+      <span class="film-tag" aria-hidden="true"><b>Click for sound</b></span>
+      <i class="film-measure"></i>
+    </div>
+    <div class="film-name" aria-hidden="true"><i></i><b>Thomas Emnetu</b><svg><polygon fill="none" stroke="#fffefa"/><polygon fill="#1943b9" stroke="#1943b9"/></svg></div>
+    <script src="./film/track.js"></script>
+    <script src="./film/film.js"></script>
+  </section>
+  <div class="run"><div class="site"><i class="film-pull" aria-hidden="true"></i>
   <header class="mast">
     <h1><a class="name" href="./">Thomas Emnetu</a></h1>
     
@@ -212,5 +243,7 @@
     <a href="https://x.com/Thomasemn">Twitter</a></div>
     
   </footer>
+  </div></div>
+  <script id="site-end">filmReady();</script>
 </body>
 </html>
