@@ -1,0 +1,20 @@
+/* The watch, its light, and the clip on its screen. Used by the home page and the Watch Relay project. */
+.ot-scene, .ot-scene * { box-sizing: border-box; }
+.ot-scene { --matte: var(--line); position: relative; display: grid; place-items: center; overflow: clip; container-type: size; border-radius: 3px; isolation: isolate; background: var(--matte); }
+.ot-scene:has(.ot-watch)::after { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../grain.webp"); opacity: .05; }
+.ot-scene--approve { --matte: radial-gradient(ellipse 78% 70% at 88% 6%, #f6cfae, #d58f6b80 46%, transparent 84%), linear-gradient(128deg, #5a2a1f, #94503b 34%, #b9725a 52%, #8a4936 55%, #4b231b); }
+.ot-scene--talk { --matte: radial-gradient(ellipse 84% 96% at 96% 112%, #c0cfec, transparent 85%), linear-gradient(128deg, #a1baba, #6f8ba9 19%, #94b2ca 25%, #4e6d92 27%, #263855 53%, #22283b 80%); }
+.ot-scene--models { --matte: radial-gradient(ellipse 94% 90% at 95% -5%, #f2d7c7, transparent 76%), linear-gradient(125deg, #464861, #8585a3 22%, #b6b6ca 26%, #8a8ba4 30%, #525c78); }
+.ot-scene--usage { --matte: radial-gradient(ellipse 80% 70% at 96% 104%, #f8d9a1, #d2b88780 34%, transparent 85%), linear-gradient(124deg, #1c3433 5%, #2b4a47 40%, #627568 61%, #899780 64%, #364d46 82%); }
+.ot-scene--sessions { --matte: radial-gradient(ellipse 86% 80% at 92% 2%, #f3d3c4, #b98f9a80 44%, transparent 84%), linear-gradient(127deg, #33202f, #69455f 34%, #9a7590 50%, #7c5874 54%, #3c2638); }
+.ot-scene > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* The watch is a picture, and the clip plays where its screen is. */
+.ot-watch { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: block; height: 158cqh; aspect-ratio: .7; filter: drop-shadow(0 4cqh 5cqh #0006) drop-shadow(0 1cqh 1cqh #0004); }
+.ot-watch img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ot-watch video { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); object-fit: fill; border-radius: 24.5% / 20%; }
+.ot-watch--side { height: 196cqh; aspect-ratio: 1; translate: -53% -51%; }
+.ot-watch--side .ot-pressed { opacity: 0; }
+.ot-watch--side.is-pressed .ot-pressed { opacity: 1; }
+.ot-watch--side.is-pressed img:first-child { opacity: 0; }
+.ot-watch--side video { border-radius: 0; clip-path: var(--outline); }
