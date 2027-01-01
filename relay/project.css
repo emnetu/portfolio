@@ -32,31 +32,6 @@
 .relay-time b { display: block; color: var(--ink); font-weight: 550; font-variant-numeric: tabular-nums; }
 .relay-time figcaption { margin-top: 14px; color: var(--ink3); }
 
-.relay-clock { --frame: 0; position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: 36px clamp(28px, 4vw, 64px); padding: clamp(24px, 3.4vw, 52px); border-radius: 3px; background: #08090f; color: #f6f5f0; }
-.relay-clock * { box-sizing: border-box; }
-.relay-clock i { display: block; aspect-ratio: 1; border-radius: 50%; background: url("./media/circles.png") calc(var(--n, var(--frame)) * 11.1111%) calc(var(--row) * 12.5%) / 1000% 900%; image-rendering: pixelated; }
-.relay-big { width: 100%; max-width: 380px; justify-self: center; }
-.relay-time-now { margin: 0 0 clamp(18px, 2vw, 30px); font: 500 clamp(44px, 6.4vw, 104px)/1 var(--title); letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.relay-time-now span { color: #6b6e7c; }
-.relay-time-now b { margin-left: .06em; padding: 0 .09em; border-radius: .1em; background: #f6f5f0; color: #08090f; font-weight: inherit; }
-.relay-how ol { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(4px, .6vw, 10px); color: #8d909e; font: 400 12px/1 "Grid Mono", monospace; text-align: center; }
-.relay-how li i { margin-bottom: 9px; opacity: .45; }
-.relay-how li.on { color: #f6f5f0; }
-.relay-how li.on i { opacity: 1; outline: 2px solid #f6f5f0; outline-offset: 2px; }
-.relay-pick { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 22px); padding-top: clamp(20px, 2.4vw, 36px); border-top: 1px solid #24262f; }
-.relay-pick button { padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; opacity: .62; }
-.relay-pick button:is(:hover, [aria-pressed="true"]) { opacity: 1; }
-.relay-pick button[aria-pressed="true"] { outline: 2px solid #f6f5f0; outline-offset: 3px; }
-.relay-pick button:focus-visible, .relay-hold:focus-visible { outline: 2px solid #9ebcff; outline-offset: 4px; opacity: 1; }
-.relay-hold { position: absolute; top: 10px; right: 16px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #c9cbd6; font: 450 13px/1 var(--sans); cursor: pointer; }
-.relay-hold:hover { color: #fff; text-decoration: underline; text-underline-offset: .23em; }
-
-@media (width <= 760px) {
-  .relay-clock { grid-template-columns: 1fr; gap: 26px; }
-  .relay-big { max-width: 220px; }
-  .relay-time-now { font-size: clamp(48px, 16vw, 84px); text-align: center; }
-  .relay-pick { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-}
 @media (width <= 600px) {
   #overview #vt.ot-scene { height: auto; aspect-ratio: 1.06; }
   #overview #vt.ot-scene .ot-watch--side { height: 158cqh; translate: -55% -51%; }

@@ -9,3 +9,11 @@ for (const watch of document.querySelectorAll('.ot-watch--side')) {
   };
   video.addEventListener('play', step);
 }
+// With reduced motion, every clip waits for its Play button.
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) for (const loop of document.querySelectorAll('[data-loop]')) {
+  const video = loop.querySelector('video'), button = loop.querySelector('button');
+  const rest = () => { if (!video.paused) button.click(); };
+  if (video.paused) video.addEventListener('playing', rest, { once: true }); else rest();
+  button.addEventListener('pointerdown', () => video.removeEventListener('playing', rest), { once: true });
+  button.addEventListener('keydown', () => video.removeEventListener('playing', rest), { once: true });
+}
