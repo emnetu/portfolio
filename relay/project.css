@@ -4,6 +4,7 @@
 .relay .reader-body .ot-scene.ot-scene.ot-scene > .az-pp:is(:hover, :focus-visible) { background: #fff; color: #1943b9; }
 .ot-scene:not(.is-playing) .az-ico-pause, .ot-scene.is-playing .az-ico-play { display: none; }
 .ot-scene--moves { background: #0b0d22; }
+.relay .headline > p + p { margin-top: .9em; }
 
 #overview #vt.ot-scene { display: grid; width: auto; aspect-ratio: auto; height: clamp(380px, 68svh, 720px); padding: 0; container-type: size; overflow: clip; background: var(--matte); }
 #overview #vt.ot-scene.ot-scene.ot-scene > .az-pp { inset: 12px 12px auto auto; }
